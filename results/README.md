@@ -124,6 +124,8 @@
 
 ### ⑨ 07 런 효과 — PERMANOVA (5개 · 12/9)
 
+관련 문헌: Tourlousse 2017(spike-in · 시료별 검출한계 · 절대량 — `../references/spike-in_합성표준_Tourlousse2017.md`) · Salter 2014(음성 대조 — `../references/오염_판별근거_Salter2014.md`)
+
 왜: 연구원 A 후속 답이 알려 준 방법(근거장부 E90 — CLR 또는 Bray-Curtis → PCA/PCoA · PERMANOVA). 07 은 0W = 런 242 · 4W = 런 243 이라 **시점 R² 는 시점과 런을 합친 값**이다 — 둘을 나누지 못한다(E89).
 
 | 파일 | 무엇 | 스크립트 |
