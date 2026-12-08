@@ -158,6 +158,7 @@ python 2_게이트_판정.py      # 이어서 3 … 13번을 번호 순서대로
 - Python 3만 있으면 됩니다(외부 라이브러리 없음). 13개 전체가 약 9분 걸립니다(2026-10-07 · Windows).
 - 판정을 점검 · 보강한 추가 분석 **14–23** 도 `code/` 에 있습니다. 20–23 은 numpy · scipy · statsmodels · scikit-learn · joblib 이 필요합니다 — 순서와 주의점은 `판정표_상세.md` «재실행».
 - 11월 효능 판정 시범 **24**(`code/24_효능판정_시범_261017.py`)는 scipy · matplotlib 이 필요하고, ENA 에서 FASTQ 머리줄을 받아 `results/효능판정_시범_런번호.tsv` 에 저장합니다(있으면 다시 받지 않음). 한 번 실행에 약 2분 · 메모리 0.05 GB 미만(2026-10-17).
+- 07 런 효과 PERMANOVA **25**(`code/25_런효과_PERMANOVA_261209.py`)는 numpy · pandas · matplotlib 이 필요하고, `data/07_skincare_16S_genus_count.tsv`(원시 리드 수)와 24 의 `results/효능판정_시범_런번호.tsv` 를 읽습니다. 한 번 실행에 약 10초(2026-12-09).
 - 입력 파일이 그대로인지 확인: `cd data && sha256sum -c SHA256SUMS`
 - 전체 목록과 주의점: [`판정표_상세.md` «재실행»](판정표_상세.md#재실행)
 

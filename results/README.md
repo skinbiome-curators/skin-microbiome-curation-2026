@@ -122,6 +122,18 @@
 | `효능판정_시범_런번호.tsv` | 07 · 15계절 run 171개의 FASTQ 첫 머리줄과 시퀀싱 런(ENA) — 다시 돌릴 때 이 표를 읽는다 | 24 |
 | `효능판정_시범_그림.png` · `.pdf` · `_그림데이터.tsv` | A 0W 에만 있는 6속의 합(런별) · B *Cutibacterium* 비율(원자료 대 6속을 뺀 비율) | 24 |
 
+### ⑨ 07 런 효과 — PERMANOVA (5개 · 12/9)
+
+왜: 연구원 A 후속 답이 알려 준 방법(근거장부 E90 — CLR 또는 Bray-Curtis → PCA/PCoA · PERMANOVA). 07 은 0W = 런 242 · 4W = 런 243 이라 **시점 R² 는 시점과 런을 합친 값**이다 — 둘을 나누지 못한다(E89).
+
+| 파일 | 무엇 | 스크립트 |
+|---|---|---|
+| `런효과_PERMANOVA_261209.tsv` | 거리 5종(Bray-Curtis · Aitchison · Aitchison 검출률 10% 이상 · 0W 에 몰린 6속을 뺀 Bray-Curtis · Aitchison) × 검정(전체 피험자+시점 · 시점 짝 셋 · 2W 안 런 241 ↔ 244 정확 검정) — F · R² · ω² · p | 25 |
+| `런효과_PERMANOVA_261209.json` | 위 표 + 설정 · 런 구성 · 시점별 리드 깊이 · 검출 속 수 · 6속 합 비율 · 6속을 뺀 리드 수 · 퍼짐(중심까지 거리) · 축 설명비 | 25 |
+| `런효과_PERMANOVA_261209_그림.png` · `.pdf` · `_좌표.tsv` | 위 줄 전체 속 · 아래 줄 6속 뺌 × Bray-Curtis PCoA · CLR PCA — 시점(= 런)별 색 · 2W 런 244 시료 3개 표시 | 25 |
+
+6속(Acetobacter · Akkermansia · Bacteroides · Lachnospiraceae NK4A136 group · Sphingomonas · Wolbachia)은 0W 에 몰렸다는 이유로 고른 속이다(코드 24 규칙) — 빼면 시점 R² 가 줄어드는 몫의 일부는 고른 방식 때문이다.
+
 ## 이름 바꾼 파일 (2026-10-09)
 
 옮기면서 이름만 보고 내용을 알 수 있게 바꿨습니다(`git mv` — `git log --follow 새이름` 으로 이전 이력도 보입니다). 저장소 안의 문서 · 덱 · 코드 주석에 나오던 옛 이름은 모두 새 이름으로 고쳤습니다.
