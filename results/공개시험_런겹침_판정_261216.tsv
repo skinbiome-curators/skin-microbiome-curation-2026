@@ -1,0 +1,51 @@
+층	study	같은 시험	판정	받은 런	런 정보 있음	서로 다른 시퀀싱 런	완전히 갈린 시점 쌍	라벨 있는 시료(런 정보 있음/전체)	음성 대조 시료	음성 대조가 쓴 런	상태	시점별 런	title
+가	PRJEB22907		판단 불가(런 정보 없음)	94	0	0			16	0	{'ok_no_runfield': 93, 'fetch_failed': 1}		The impact of skin care products on skin chemistry and microbiome
+가	PRJEB27311		판단 불가(라벨)	241	241	2			21	2	{'ok': 241}		Live lactobacilli in skin cream modulate microbiome and reduce acne symptoms
+가	PRJEB44885		갈림	75	71	4	3/3	71/75	0	0	{'ok': 71, 'fetch_failed': 4}	{'0W': ['M04177:242:000000000-CW4R9'], '2W': ['M04177:241:000000000-CW4RL', 'M04177:244:000000000-J276W'], '4W': ['M04177:243:000000000-J2766']}	Effect of skincare products on facial skin microbial structure and biophysical parameters:
+가	PRJNA1015385		한 런	207	206	1	0/3	197/198	9	1	{'ok': 206, 'fetch_failed': 1}	{'0W': ['A01994:84:HWYLHDRX2'], '2W': ['A01994:84:HWYLHDRX2'], '4W': ['A01994:84:HWYLHDRX2']}	Fermented brown rice saccharomyces cerevisiae applied in the skin affects the diversity of
+가	PRJNA1126159		판단 불가(라벨)	6	6	1			0	0	{'ok': 6}		Microbial diversity of facial skin affected by microbiome-balance face cream
+가	PRJNA1271780		한 런	325	313	1	0/6	308/318	0	0	{'ok': 313, 'fetch_failed': 12}	{'T0': ['A00892:417:HCTYMDRX5'], 'T1': ['A00892:417:HCTYMDRX5'], 'T24': ['A00892:417:HCTYMDRX5'], 'T6': ['A00892:417:HCTYMDRX5']}	The human skin microbiome remains unchanged after 24-hours of sunscreen application
+가	PRJNA1559233		일부 겹침	93	93	3	0/3	93/93	0	0	{'ok': 93}	{'D0': ['MGI:FL100001502', 'MGI:FT150039059'], 'D14': ['MGI:FL100001502', 'MGI:FT150039059'], 'D28': ['MGI:FL100001502', 'MGI:FT150034934', 'MGI:FT150039059']}	16S rRNA gene profiling of adolescent facial skin microbiota during use of a product conta
+가	PRJNA495639		판단 불가(런 정보 없음)	5	0	0			0	0	{'ok_no_runfield': 5}		28-Day Clinical Assessment of a Lactic Acid-containing Antimicrobial Intimate Gel Wash For
+가	PRJNA640303		판단 불가(런 정보 없음)	5	0	0			0	0	{'ok_no_runfield': 5}		Skin Microbiome Dynamics Following B. subtilis formulation Challenge
+가	PRJNA757525	PRJNA757535	판단 불가(런 정보 없음)	5	0	0			0	0	{'ok_no_runfield': 5}		An 8-week single centre, double-blind, randomised controlled, home-use study to evaluate e
+가	PRJNA757535		판단 불가(런 정보 없음)	5	0	0			0	0	{'ok_no_runfield': 5}		An 8-week single centre, double-blind, randomised controlled, home-use study to evaluate e
+가	PRJNA902366		판단 불가(런 정보 없음)	5	0	0			0	0	{'ok_no_runfield': 5}		Multi-omic approach to decipher the impact of skincare products with pre/postbiotics on sk
+나	PRJDB18292		판단 불가(런 정보 없음)	24	0	0					{'ok_no_runfield': 24}		Topical ivermectin treatment of rosacea changes the bacterial microbiome of the skin
+나	PRJEB13307		여러 런	133	133	2					{'ok': 133}		Isotretinoin and lymecycline treatments modify the skin microbiota in acne
+나	PRJEB17696		판단 불가(런 정보 없음)	150	0	0					{'ok_no_runfield': 150}		Longitudinal study of the diabetic skin and wound microbiome
+나	PRJEB27442		여러 런	150	150	2					{'ok': 150}		The human cutaneous microbiota composition during therapeutical treatment of atopic dermat
+나	PRJEB31199		판단 불가(런 정보 없음)	5	0	0					{'ok_no_runfield': 5}		The Fecal, Oral, and Skin Microbiota of Children with Chagas Disease treated with Benznida
+나	PRJEB41628		여러 런	150	146	6					{'ok': 146, 'fetch_failed': 4}		Changes in skin and nasal microbiome and staphylococcal species following treatment of ato
+나	PRJEB41859		여러 런	150	145	5					{'ok': 145, 'fetch_failed': 5}		Shifts in the skin microbiota after UVB treatment in adult atopic dermatitis
+나	PRJEB46105		여러 런	150	149	8					{'ok': 149, 'fetch_failed': 1}		The skin microbiota in patients with hand eczema and healthy controls: a three-week prospe
+나	PRJEB66184		한 런	150	147	1					{'ok': 147, 'fetch_failed': 3}		Temporal Changes in The Skin Microbiome of Epidermolysis Bullosa Patients Following the Ap
+나	PRJEB66726		여러 런	145	144	2					{'ok': 144, 'fetch_failed': 1}		Seborrheic dermatitis (SD) is a skin condition affecting 2-5% of the global population, wi
+나	PRJEB75532		한 런	132	131	1					{'ok': 131, 'fetch_failed': 1}		Hand eczema and changes in the skin microbiome after two weeks of topical corticosteroid t
+나	PRJEB75533	PRJEB75532	여러 런	132	132	2					{'ok': 132}		Hand eczema and changes in the skin microbiome after two weeks of topical corticosteroid t
+나	PRJNA1014787		판단 불가(런 정보 없음)	5	0	0					{'ok_no_runfield': 5}		The analysis of skin microbiota in patients with skin wound treated with cold atmospheric 
+나	PRJNA1144678		한 런	119	118	1					{'ok': 118, 'fetch_failed': 1}		HN910 treatment changes skin microbial diversity
+나	PRJNA1225120		한 런	60	57	1					{'ok': 57, 'fetch_failed': 3}		16S rRNA Gene Sequencing Analysis of Facial Skin Microecology in Melasma Patients After QC
+나	PRJNA1285305		여러 런	150	118	128					{'ok': 113, 'ok_no_runfield': 31, 'ok_mixed': 5, 'fetch_failed': 1}		The effect of topical KTZ and MCZ in modulating the skin microbiome of patients with tinea
+나	PRJNA1295847		여러 런	85	83	249					{'ok_mixed': 83, 'fetch_failed': 2}		Microbiome profiling of gut and skin in atopic dermatitis patients treated with WMT
+나	PRJNA1378165		판단 불가(런 정보 없음)	1	0	0					{'ok_no_runfield': 1}		Bacterial and fungi from cutaneous swab of a patient with Netherton Syndrome before and af
+나	PRJNA1492052		여러 런	150	150	2					{'ok': 150}		Effects of Acne Treatment on Skin Microbiome
+나	PRJNA1497343		여러 런	150	146	3					{'ok': 146, 'fetch_failed': 4}		Efficacy and Facial Microbiome Modulation of 30% Supramolecular Salicylic Acid versus Topi
+나	PRJNA1521571		여러 런	40	39	10					{'ok': 39, 'fetch_failed': 1}		Shotgun metagenomic sequencing of the human skin microbiome in scabies before and after sc
+나	PRJNA383404		판단 불가(런 정보 없음)	5	0	0					{'ok_no_runfield': 5}		Topical antimicrobial treatments elicit shifts to resident skin bacterial communities and 
+나	PRJNA390784		판단 불가(런 정보 없음)	5	0	0					{'ok_no_runfield': 5}		Microbiome of healthy and leprous skin over multi-drug therapy
+나	PRJNA395539		판단 불가(런 정보 없음)	5	0	0					{'ok_no_runfield': 5}		Topical treatment interventions elicit personalized and site-specific shifts in human skin
+나	PRJNA488995		판단 불가(런 정보 없음)	5	0	0					{'ok_no_runfield': 5}		Adverse Events of anti-EGFR Therapy are Triggered by Hair Eruption and Commensal Skin Micr
+나	PRJNA559803		판단 불가(런 정보 없음)	5	0	0					{'ok_no_runfield': 5}		Impact of topical emollient therapy with sunflower seed oil on the skin and gut microbiome
+나	PRJNA635382		판단 불가(런 정보 없음)	5	0	0					{'ok_no_runfield': 5}		16S rRNA profile of skin and gut sites before and after laparoscopic surgery Targeted loci
+나	PRJNA724864		판단 불가(런 정보 없음)	5	0	0					{'ok_no_runfield': 5}		skin microbiome change of hidradenitis suppurativa after treatment
+나	PRJNA759575		판단 불가(런 정보 없음)	5	0	0					{'ok_no_runfield': 5}		The skin microbiome of patients with atopic dermatitis normalizes gradually during treatme
+나	PRJNA780694		판단 불가(런 정보 없음)	5	0	0					{'ok_no_runfield': 5}		Longitudinal observation of skin microbiome in patients with EGFR-inhibitor treatment
+나	PRJNA810339		판단 불가(런 정보 없음)	5	0	0					{'ok_no_runfield': 5}		Cutaneous microbiome profiles following chlorhexidine treatment
+나	PRJNA853302		판단 불가(런 정보 없음)	150	0	0					{'ok_no_runfield': 150}		Skin microbiota of nbUVB-treated patients with cutaneous T-cell lymphoma
+나	PRJNA893828		여러 런	150	150	3					{'ok': 150}		16S V1-V3 microbiome analysis of human breast skin, tissue, capsule, and prostheses from a
+다	PRJEB20777		여러 런	150	149	3					{'ok': 149, 'ok_no_runfield': 1}		Impact of the Mk VI SkinSuit on skin microbiota of terrestrial volunteers and an Internati
+다	PRJNA688574		판단 불가(런 정보 없음)	4	0	0					{'ok_no_runfield': 4}		metagenomic sequences of skin microbiome before and after sea water exposure
+라	PRJDB16177		여러 런	150	150	4					{'ok': 150}		The longitudinal sets of skin microbiome from Japanese infants
+라	PRJNA1034158		여러 런	150	133	6					{'ok': 133, 'fetch_failed': 17}		Longitudinal study of the facial microbiome over one year
+라	PRJNA788575		판단 불가(런 정보 없음)	5	0	0					{'ok_no_runfield': 5}		Longitudinal Dynamics of Skin Bacterial Communities
