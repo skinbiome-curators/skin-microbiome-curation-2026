@@ -59,7 +59,7 @@
 > 원문(PMC7409107 전문)에서 이 수치의 주어는 **속 *Malassezia*** 다 —
 > *"Although Malassezia (80.38%) … was the predominant fungal genus …, it was significantly less abundant on SS (71.61%) than on NS (91.0%)."*
 > 종 수준은 **수치 없이** *"much less abundant"* 로만 보고된다. 아래 §4 상자의 비교표·「재현」 표현도 같은 이유로 고쳤다.
-> 근거: `온라인멘토링/온라인멘토링_정리.md` §4-1 오류 ①
+> 근거: `기록/1_온라인멘토링/온라인멘토링_정리.md` §4-1 오류 ①
 
 **우리 42명 ITS 자료의 *Malassezia* 속 중앙값은 66.4%** 로 논문의 80.38%(평균·전체)와 정합적이다.
 
