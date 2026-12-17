@@ -14,7 +14,7 @@
    (예: Staphylococcus 최다 ASV 는 BLAST 에서 여러 종과 동률 — 최종발표_준비/생물학_근거/Staphylococcus_종수준_점검_20260930.md §5).
 
 입력: ../data/03_sensitive_{16S,ITS}_asv_{taxonomy,count}.tsv
-결과: ../results/속별_종라벨비율_261002.tsv (행 = 자료·속, matrix 형태) + 화면 출력
+결과: ../results/9_옛주제_민감피부/속별_종라벨비율_261002.tsv (행 = 자료·속, matrix 형태) + 화면 출력
       (2026-10-07 결과를 results/ 로 옮김 · 이름 끝은 만든 날 10/2 · 2026-10-09 이 스크립트를 code/ 로 옮김)
 의존성: Python 3 표준 라이브러리만
 """
@@ -30,7 +30,7 @@ tracemalloc.start()
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(os.path.dirname(HERE), 'data')   # 2026-10-09 code/ 로 옮김 — 한 단계 위가 저장소 최상위
-OUT = os.path.join(os.path.dirname(HERE), 'results', '속별_종라벨비율_261002.tsv')
+OUT = os.path.join(os.path.dirname(HERE), 'results', '9_옛주제_민감피부', '속별_종라벨비율_261002.tsv')   # 2026-12-17 분류 폴더
 TOP = 4   # 표에 남길 상위 종 수
 
 TARGETS = {'16S': ['Cutibacterium', 'Staphylococcus', 'Corynebacterium', 'Streptococcus', 'Lactobacillus'],

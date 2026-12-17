@@ -11,7 +11,7 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding='utf-8')
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / 'data' / '공개시험_런겹침_261216'
-RES = ROOT / 'results'
+RES = ROOT / 'results' / '2_공개시험_런겹침'   # 2026-12-17 분류 폴더
 OUT = DATA / '시료목록_ENA.tsv'
 F = 'run_accession,sample_accession,sample_title,sample_alias,library_strategy,library_layout,instrument_model,collection_date,fastq_ftp'
 

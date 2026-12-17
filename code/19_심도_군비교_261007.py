@@ -16,7 +16,7 @@
 
 군 판정 규칙: 9_나이보정_판별력.py 와 같다('Non' 이 있으면 비민감, 'ensitive' 이면 민감).
 입력: ../data/03_sensitive_{16S,ITS}_sample_info.tsv · 03_sensitive_ITS_genus_pct.tsv
-결과: ../results/심도_군비교_261003.json
+결과: ../results/9_옛주제_민감피부/심도_군비교_261003.json
 의존성: Python 3 표준 라이브러리만 (+ ./stats_util.py) · 2026-10-09 최종발표_준비/추가분석/ → code/ 로 옮김
 """
 import os, sys, csv, time, statistics, tracemalloc
@@ -97,7 +97,7 @@ for k in ('depth', 'taxa_its', 'reference_its'):
         qv = r.get('q_bh_6tests', float('nan'))
         print(f"{name:<28}{r['median_sensitive']:>12}{r['median_non_sensitive']:>12}"
               f"{r['auc_sensitive_higher']:>11.3f}{r['p_mann_whitney_normal_approx']:>8.4f}{qv:>8.4f}")
-print('\n저장: results/심도_군비교_261003.json')
+print('\n저장: results/9_옛주제_민감피부/심도_군비교_261003.json')
 
 cur, peak = tracemalloc.get_traced_memory()
 tracemalloc.stop()

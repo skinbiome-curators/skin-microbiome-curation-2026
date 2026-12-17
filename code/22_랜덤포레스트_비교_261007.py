@@ -18,7 +18,7 @@
     25분을 넘겨도 끝나지 않았다. 반복 50회를 코어에 나눠 동시에 돌린다(joblib). 분할 · seed · 모형 설정은 같아
     결과는 순서대로 돌린 것과 같다. 메모리 기록은 주 프로세스 기준이다(작업 프로세스 제외).
 
-결과: ../results/랜덤포레스트_비교_261007.json · ../results/랜덤포레스트_비교_261007.tsv (행 = 후보 × 모형, matrix 형태)
+결과: ../results/9_옛주제_민감피부/랜덤포레스트_비교_261007.json · ../results/9_옛주제_민감피부/랜덤포레스트_비교_261007.tsv (행 = 후보 × 모형, matrix 형태)
       (2026-10-09 최종발표_준비/추가분석/ → code/ 로 옮김)
 의존성: numpy · scikit-learn · joblib (conda bio_proj) + ./common42_261007.py
 """
@@ -129,7 +129,7 @@ def main():
                     fh.write(f"{c}\t{k}\t{out[grp]['age_only'][k]['mean']}\t{m['auc_age_plus']['mean']}\t{m['delta']['mean']}\t"
                              f"{m['delta']['p2_5']}\t{m['delta']['p97_5']}\t{m['share_delta_positive']}\n")
 
-    print('\n저장: results/랜덤포레스트_비교_261007.json · results/랜덤포레스트_비교_261007.tsv')
+    print('\n저장: results/9_옛주제_민감피부/랜덤포레스트_비교_261007.json · results/9_옛주제_민감피부/랜덤포레스트_비교_261007.tsv')
     print(mem_time_line(T0) + ' (주 프로세스 기준 — 병렬 작업 프로세스 제외)')
     tracemalloc.stop()
 

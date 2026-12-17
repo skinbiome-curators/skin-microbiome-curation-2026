@@ -1,4 +1,4 @@
-"""Staphylococcus 종 수준 점검 (2026-09-30) — 595명 SILVA 종 라벨 + 42명 16S ASV 종 라벨을 센다. 결과: ../results/staph_out.json (2026-10-07 결과를 results/ 로 옮기고 줄바꿈을 LF 로 고정 · 2026-10-09 이 스크립트를 code/ 로 옮김)"""
+"""Staphylococcus 종 수준 점검 (2026-09-30) — 595명 SILVA 종 라벨 + 42명 16S ASV 종 라벨을 센다. 결과: ../results/9_옛주제_민감피부/staph_out.json (2026-10-07 결과를 results/ 로 옮기고 줄바꿈을 LF 로 고정 · 2026-10-09 이 스크립트를 code/ 로 옮김)"""
 import os, sys, csv, json
 CODE = os.path.dirname(os.path.abspath(__file__))   # 2026-10-09 code/ 로 옮김 — 공유 함수는 같은 폴더
 sys.path.insert(0, CODE)

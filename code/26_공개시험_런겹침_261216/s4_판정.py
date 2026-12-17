@@ -16,7 +16,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]                 # 저장소 뿌리
 DATA = ROOT / 'data' / '공개시험_런겹침_261216'
-RES = ROOT / 'results'
+RES = ROOT / 'results' / '2_공개시험_런겹침'   # 2026-12-17 분류 폴더
 cache = {r['run_accession']: r for r in csv.DictReader(open(RES / '공개시험_런겹침_런정보_261216.tsv', encoding='utf-8'), delimiter='\t')}
 labels = {r['run_accession']: r for r in csv.DictReader(open(RES / '공개시험_런겹침_라벨_261216.tsv', encoding='utf-8'), delimiter='\t')}
 studies = {r['study_accession']: r for r in csv.DictReader(open(RES / '공개시험_런겹침_후보판정_261216.tsv', encoding='utf-8'), delimiter='\t')}
