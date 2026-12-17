@@ -1,0 +1,279 @@
+{
+ "refs": [
+  {
+   "species": "Staphylococcus aureus",
+   "header": "NR_037007.2 Staphylococcus aureus strain S33 R 16S ribosomal RNA, complete sequence",
+   "n_hits": 5,
+   "len": 1552
+  },
+  {
+   "species": "Staphylococcus epidermidis",
+   "header": "NR_113957.1 Staphylococcus epidermidis strain NBRC 100911 16S ribosomal RNA, partial sequence",
+   "n_hits": 2,
+   "len": 1476
+  },
+  {
+   "species": "Staphylococcus capitis",
+   "header": "NR_117006.1 Staphylococcus capitis strain ATCC 27840 16S ribosomal RNA, partial sequence",
+   "n_hits": 4,
+   "len": 1288
+  },
+  {
+   "species": "Staphylococcus hominis",
+   "header": "NR_041323.1 Staphylococcus hominis subsp. novobiosepticus strain GTC 1228 16S ribosomal RNA, partial sequence",
+   "n_hits": 2,
+   "len": 1454
+  },
+  {
+   "species": "Staphylococcus haemolyticus",
+   "header": "NR_036955.1 Staphylococcus haemolyticus strain SM 131 16S ribosomal RNA, partial sequence",
+   "n_hits": 2,
+   "len": 1544
+  }
+ ],
+ "regions": {
+  "V3-V4": {
+   "구간_길이": {
+    "Staphylococcus aureus": 427,
+    "Staphylococcus epidermidis": 427,
+    "Staphylococcus capitis": 427,
+    "Staphylococcus hominis": 427,
+    "Staphylococcus haemolyticus": 427
+   },
+   "쌍별": [
+    {
+     "a": "Staphylococcus aureus",
+     "b": "Staphylococcus epidermidis",
+     "len_a": 427,
+     "len_b": 427,
+     "차이_염기수": 3
+    },
+    {
+     "a": "Staphylococcus aureus",
+     "b": "Staphylococcus capitis",
+     "len_a": 427,
+     "len_b": 427,
+     "차이_염기수": 4
+    },
+    {
+     "a": "Staphylococcus aureus",
+     "b": "Staphylococcus hominis",
+     "len_a": 427,
+     "len_b": 427,
+     "차이_염기수": 3
+    },
+    {
+     "a": "Staphylococcus aureus",
+     "b": "Staphylococcus haemolyticus",
+     "len_a": 427,
+     "len_b": 427,
+     "차이_염기수": 5
+    },
+    {
+     "a": "Staphylococcus epidermidis",
+     "b": "Staphylococcus capitis",
+     "len_a": 427,
+     "len_b": 427,
+     "차이_염기수": 1
+    },
+    {
+     "a": "Staphylococcus epidermidis",
+     "b": "Staphylococcus hominis",
+     "len_a": 427,
+     "len_b": 427,
+     "차이_염기수": 2
+    },
+    {
+     "a": "Staphylococcus epidermidis",
+     "b": "Staphylococcus haemolyticus",
+     "len_a": 427,
+     "len_b": 427,
+     "차이_염기수": 4
+    },
+    {
+     "a": "Staphylococcus capitis",
+     "b": "Staphylococcus hominis",
+     "len_a": 427,
+     "len_b": 427,
+     "차이_염기수": 3
+    },
+    {
+     "a": "Staphylococcus capitis",
+     "b": "Staphylococcus haemolyticus",
+     "len_a": 427,
+     "len_b": 427,
+     "차이_염기수": 5
+    },
+    {
+     "a": "Staphylococcus hominis",
+     "b": "Staphylococcus haemolyticus",
+     "len_a": 427,
+     "len_b": 427,
+     "차이_염기수": 4
+    }
+   ]
+  },
+  "V4": {
+   "구간_길이": {
+    "Staphylococcus aureus": 253,
+    "Staphylococcus epidermidis": 253,
+    "Staphylococcus capitis": 253,
+    "Staphylococcus hominis": 253,
+    "Staphylococcus haemolyticus": 253
+   },
+   "쌍별": [
+    {
+     "a": "Staphylococcus aureus",
+     "b": "Staphylococcus epidermidis",
+     "len_a": 253,
+     "len_b": 253,
+     "차이_염기수": 0
+    },
+    {
+     "a": "Staphylococcus aureus",
+     "b": "Staphylococcus capitis",
+     "len_a": 253,
+     "len_b": 253,
+     "차이_염기수": 0
+    },
+    {
+     "a": "Staphylococcus aureus",
+     "b": "Staphylococcus hominis",
+     "len_a": 253,
+     "len_b": 253,
+     "차이_염기수": 0
+    },
+    {
+     "a": "Staphylococcus aureus",
+     "b": "Staphylococcus haemolyticus",
+     "len_a": 253,
+     "len_b": 253,
+     "차이_염기수": 2
+    },
+    {
+     "a": "Staphylococcus epidermidis",
+     "b": "Staphylococcus capitis",
+     "len_a": 253,
+     "len_b": 253,
+     "차이_염기수": 0
+    },
+    {
+     "a": "Staphylococcus epidermidis",
+     "b": "Staphylococcus hominis",
+     "len_a": 253,
+     "len_b": 253,
+     "차이_염기수": 0
+    },
+    {
+     "a": "Staphylococcus epidermidis",
+     "b": "Staphylococcus haemolyticus",
+     "len_a": 253,
+     "len_b": 253,
+     "차이_염기수": 2
+    },
+    {
+     "a": "Staphylococcus capitis",
+     "b": "Staphylococcus hominis",
+     "len_a": 253,
+     "len_b": 253,
+     "차이_염기수": 0
+    },
+    {
+     "a": "Staphylococcus capitis",
+     "b": "Staphylococcus haemolyticus",
+     "len_a": 253,
+     "len_b": 253,
+     "차이_염기수": 2
+    },
+    {
+     "a": "Staphylococcus hominis",
+     "b": "Staphylococcus haemolyticus",
+     "len_a": 253,
+     "len_b": 253,
+     "차이_염기수": 2
+    }
+   ]
+  },
+  "전체 16S": {
+   "구간_길이": {
+    "Staphylococcus aureus": 1552,
+    "Staphylococcus epidermidis": 1476,
+    "Staphylococcus capitis": 1288,
+    "Staphylococcus hominis": 1454,
+    "Staphylococcus haemolyticus": 1544
+   },
+   "쌍별": [
+    {
+     "a": "Staphylococcus aureus",
+     "b": "Staphylococcus epidermidis",
+     "len_a": 1552,
+     "len_b": 1476,
+     "차이_염기수": 99
+    },
+    {
+     "a": "Staphylococcus aureus",
+     "b": "Staphylococcus capitis",
+     "len_a": 1552,
+     "len_b": 1288,
+     "차이_염기수": 282
+    },
+    {
+     "a": "Staphylococcus aureus",
+     "b": "Staphylococcus hominis",
+     "len_a": 1552,
+     "len_b": 1454,
+     "차이_염기수": 132
+    },
+    {
+     "a": "Staphylococcus aureus",
+     "b": "Staphylococcus haemolyticus",
+     "len_a": 1552,
+     "len_b": 1544,
+     "차이_염기수": 45
+    },
+    {
+     "a": "Staphylococcus epidermidis",
+     "b": "Staphylococcus capitis",
+     "len_a": 1476,
+     "len_b": 1288,
+     "차이_염기수": 195
+    },
+    {
+     "a": "Staphylococcus epidermidis",
+     "b": "Staphylococcus hominis",
+     "len_a": 1476,
+     "len_b": 1454,
+     "차이_염기수": 46
+    },
+    {
+     "a": "Staphylococcus epidermidis",
+     "b": "Staphylococcus haemolyticus",
+     "len_a": 1476,
+     "len_b": 1544,
+     "차이_염기수": 99
+    },
+    {
+     "a": "Staphylococcus capitis",
+     "b": "Staphylococcus hominis",
+     "len_a": 1288,
+     "len_b": 1454,
+     "차이_염기수": 191
+    },
+    {
+     "a": "Staphylococcus capitis",
+     "b": "Staphylococcus haemolyticus",
+     "len_a": 1288,
+     "len_b": 1544,
+     "차이_염기수": 289
+    },
+    {
+     "a": "Staphylococcus hominis",
+     "b": "Staphylococcus haemolyticus",
+     "len_a": 1454,
+     "len_b": 1544,
+     "차이_염기수": 114
+    }
+   ]
+  }
+ }
+}
