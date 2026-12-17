@@ -14,7 +14,7 @@
 입력
   data/07_skincare_16S_genus_count.tsv    시료 × 속 원시 리드 수(행 합 = read_depth_final)
   data/07_skincare_16S_sample_info.tsv    subject · timepoint
-  results/효능판정_시범_런번호.tsv          FASTQ 머리줄에서 읽은 MiSeq 런 번호(코드 24)
+  results/1_07_효능시험_점검/효능판정_시범_런번호.tsv          FASTQ 머리줄에서 읽은 MiSeq 런 번호(코드 24)
 
 거리 다섯 가지
   BC        Bray-Curtis — 상대 풍부도(리드 수 ÷ 행 합)
@@ -36,7 +36,7 @@
   퍼짐(참고): 시점마다 중심까지 거리의 평균 — PERMANOVA 는 퍼짐 차이에도 반응하므로 함께 적는다(검정은 하지 않음).
 
 출력
-  results/런효과_PERMANOVA_261209.json · .tsv(검정 표) · _좌표.tsv(그림 자료) · _그림.{png,pdf}
+  results/1_07_효능시험_점검/런효과_PERMANOVA_261209.json · .tsv(검정 표) · _좌표.tsv(그림 자료) · _그림.{png,pdf}
 """
 import itertools
 import json
@@ -53,7 +53,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(ROOT, 'data')
-TAB = os.path.join(ROOT, 'results')
+TAB = os.path.join(ROOT, 'results', '1_07_효능시험_점검')   # 2026-12-17 분류 폴더
 OUT = os.path.join(TAB, '런효과_PERMANOVA_261209')
 
 N_PERM = 9999

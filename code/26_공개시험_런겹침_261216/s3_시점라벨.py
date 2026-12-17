@@ -19,7 +19,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]                 # 저장소 뿌리
 DATA = ROOT / 'data' / '공개시험_런겹침_261216'
-RES = ROOT / 'results'
+RES = ROOT / 'results' / '2_공개시험_런겹침'   # 2026-12-17 분류 폴더
 rows = [r for r in csv.DictReader(open(DATA / '시료목록_ENA.tsv', encoding='utf-8'), delimiter='\t') if r['층'] == '가']
 NEG = re.compile(r'blank|empty|\bNC-|^NC|negative|neg[-_ ]?ctrl|\bntc\b|extraction.?control|water', re.I)
 

@@ -14,7 +14,7 @@
 입력
   data/07_skincare_16S_{sample_info,genus_pct}.tsv   볼 · 25명 × 0W · 2W · 4W · 음성대조 없음
   data/15_season_16S_{sample_info,genus_pct}.tsv     이마 · 24명 × 4계절(2014-01 · 04 · 08 · 11) · 음성대조 4(모두 2014-01)
-  FASTQ 머리줄(ENA) → results/효능판정_시범_런번호.tsv 에 저장하고, 파일이 있으면 다시 받지 않는다.
+  FASTQ 머리줄(ENA) → results/1_07_효능시험_점검/효능판정_시범_런번호.tsv 에 저장하고, 파일이 있으면 다시 받지 않는다.
      07: Illumina 머리줄 `기기:런:플로셀:레인:` 에서 시퀀싱 런을 읽는다(파일마다 첫 3읽기).
      15: 머리줄이 `시료이름|번호|…` 로 바뀌어 있어 런 정보가 없다 → '정보 없음'.
 
@@ -56,7 +56,7 @@
     · 07 대리 잡음: 평균 이동을 뺀 2원 S_w 추가 · E4(기준 시점 반복측정) 기록
     · JSON 을 그림보다 먼저 저장 · 시점 정렬을 숫자 기준으로 · 쓰지 않던 변수 삭제 · 그림 범례 · 이름 고침
 
-결과: results/효능판정_시범.json · 효능판정_시범_사람별변화.tsv(행 = 사람, 열 = 판|비교|균 — matrix) ·
+결과: results/1_07_효능시험_점검/효능판정_시범.json · 효능판정_시범_사람별변화.tsv(행 = 사람, 열 = 판|비교|균 — matrix) ·
       효능판정_시범_런번호.tsv · 효능판정_시범_그림.{png,pdf} · 효능판정_시범_그림데이터.tsv (TSV 는 기존 results 처럼 BOM 없음)
 의존성: scipy · matplotlib (conda bio_proj) + ./stats_util.py · ./common42_261007.py(mem_time_line)
 """
@@ -74,7 +74,7 @@ tracemalloc.start()
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from stats_util import save_json, TAB, RAW, CAND           # noqa: E402
+from stats_util import save_json, TAB_07 as TAB, RAW, CAND   # noqa: E402  (2026-12-17 결과 폴더 = results/1_07_효능시험_점검)
 from common42_261007 import mem_time_line                  # noqa: E402
 
 from scipy import stats                                    # noqa: E402

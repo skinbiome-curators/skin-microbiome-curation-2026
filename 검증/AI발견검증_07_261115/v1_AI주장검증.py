@@ -9,7 +9,7 @@ AI 비교 시험(검증/AI비교시험_261113)에서 AI 가 07 에 대해 낸 �
 - 틀림
 - 확인 불가: 자료로 가를 수 없는 해석이거나 주장의 정의가 없음 — 사실 부분만 적음
 
-입력: data/07_skincare_16S_sample_info.tsv · data/07_skincare_16S_genus_pct.tsv · results/효능판정_시범_런번호.tsv
+입력: data/07_skincare_16S_sample_info.tsv · data/07_skincare_16S_genus_pct.tsv · results/1_07_효능시험_점검/효능판정_시범_런번호.tsv
 출력: 이 폴더의 결과.tsv · 결과.md
 실행: python -I 검증/AI발견검증_07_261115/v1_AI주장검증.py
 """
@@ -31,7 +31,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 info = pd.read_csv(REPO / "data/07_skincare_16S_sample_info.tsv", sep="\t", dtype={"subject": str})
 gen = pd.read_csv(REPO / "data/07_skincare_16S_genus_pct.tsv", sep="\t").set_index("run")
-runs = pd.read_csv(REPO / "results/효능판정_시범_런번호.tsv", sep="\t", dtype=str)
+runs = pd.read_csv(REPO / "results/1_07_효능시험_점검/효능판정_시범_런번호.tsv", sep="\t", dtype=str)
 runs = runs[runs["cohort"] == "07"].set_index("run")
 
 assert len(info) == 75 and set(info["run"]) == set(gen.index) == set(runs.index), "07 시료 75개가 세 파일에서 같아야 함"

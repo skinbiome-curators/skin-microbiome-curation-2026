@@ -11,14 +11,14 @@
 
 실행: python s0_검색과_후보.py            (저장된 검색 결과로 다시 거름)
       python s0_검색과_후보.py --download (ENA 에서 다시 검색 — 결과가 그날의 ENA 에 따라 달라질 수 있음)
-출력: results/공개시험_런겹침_후보판정_261216.tsv
+출력: results/2_공개시험_런겹침/공개시험_런겹침_후보판정_261216.tsv
 """
 import csv, re, sys, urllib.parse, urllib.request
 from pathlib import Path
 sys.stdout.reconfigure(encoding='utf-8')
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / 'data' / '공개시험_런겹침_261216'
-RES = ROOT / 'results'
+RES = ROOT / 'results' / '2_공개시험_런겹침'   # 2026-12-17 분류 폴더
 SEARCH = DATA / 'ena_skin_studies_v2.tsv'
 OUT = RES / '공개시험_런겹침_후보판정_261216.tsv'
 

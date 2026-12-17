@@ -18,7 +18,7 @@ def save_json(obj, path):
 # ────────────────────────────────────────────────────────────────────────────
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT  = os.path.join(BASE, 'results')   # 2026-10-07 폴더 이름 변경: 분석표 → results
+OUT  = os.path.join(BASE, 'results', '9_옛주제_민감피부')   # 2026-10-07 분석표 → results · 2026-12-17 분류 폴더
 RAW  = os.path.join(BASE, 'data')      # 2026-10-07 폴더 이름 변경: 원자료 → data
 CAND=['Cutibacterium','Staphylococcus','Corynebacterium']
 

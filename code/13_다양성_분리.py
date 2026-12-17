@@ -32,7 +32,7 @@
 Shannon 정의: **속 수준 상대비율의 자연로그 기반 H = −Σ p·ln p.** 미분류 라벨도 한 칸으로 센다.
 (원자료 `sample_info` 의 `Shannon` 열은 산출 방식이 달라 값이 다르다 — 패키지 README 경고 참조)
 
-결과: results/다양성_분리.json
+결과: results/9_옛주제_민감피부/다양성_분리.json
 """
 import csv, math, os, random, statistics as st
 from stats_util import save_json, TAB, RAW, f, spearman, auc_p, auc_ci, bh

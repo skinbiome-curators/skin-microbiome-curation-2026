@@ -13,7 +13,7 @@
   - 여러 검정이므로 BH 보정 q 값도 함께 적는다
 ⚠️ 정규성을 기각하지 못했다고 정규분포라는 뜻은 아니다(n=19–23 이라 검정력이 낮다).
 
-결과: ../results/정규성_점검_261007.json · ../results/정규성_점검_261007.tsv (행 = 변수 × 군, matrix 형태)
+결과: ../results/9_옛주제_민감피부/정규성_점검_261007.json · ../results/9_옛주제_민감피부/정규성_점검_261007.tsv (행 = 변수 × 군, matrix 형태)
 의존성: scipy (conda bio_proj) + ./common42_261007.py · ./stats_util.py · 2026-10-09 최종발표_준비/추가분석/ → code/ 로 옮김
 """
 import os, sys, time, statistics, tracemalloc
@@ -92,6 +92,6 @@ with open(tsv, 'w', encoding='utf-8', newline='\n') as fh:
     for r in rows_all:
         fh.write(f"{r['variable']}:{r['group']}\t" + '\t'.join(str(r.get(c, '')) for c in cols_t) + '\n')
 
-print('\n저장: results/정규성_점검_261007.json · results/정규성_점검_261007.tsv')
+print('\n저장: results/9_옛주제_민감피부/정규성_점검_261007.json · results/9_옛주제_민감피부/정규성_점검_261007.tsv')
 print(mem_time_line(T0))
 tracemalloc.stop()
