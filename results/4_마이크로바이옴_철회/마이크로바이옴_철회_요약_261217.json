@@ -1,0 +1,201 @@
+{
+ "원자료_줄수": 74766,
+ "원자료_가장늦은_철회일": "2026-12-07",
+ "제목_마이크로바이옴_줄수": 156,
+ "종류별": {
+  "Retraction": 110,
+  "Expression of concern": 44,
+  "Reinstatement": 1,
+  "Correction": 1
+ },
+ "철회_연도별": {
+  "2010": 1,
+  "2011": 2,
+  "2013": 3,
+  "2014": 8,
+  "2016": 6,
+  "2017": 2,
+  "2018": 1,
+  "2019": 1,
+  "2020": 2,
+  "2021": 5,
+  "2022": 11,
+  "2023": 21,
+  "2024": 24,
+  "2025": 15,
+  "2026": 8
+ },
+ "철회_사유_상위30": {
+  "Investigation by Journal/Publisher": 51,
+  "Unreliable Results and/or Conclusions": 39,
+  "Concerns/Issues about Data": 29,
+  "Investigation by Third Party": 29,
+  "Objections by Author(s)": 21,
+  "Concerns/Issues about Referencing/Attributions": 20,
+  "Lack of IRB/IACUC Approval and/or Compliance": 18,
+  "Paper Mill": 18,
+  "Concerns/Issues about Results and/or Conclusions": 17,
+  "Compromised Peer Review": 16,
+  "Concerns/Issues about Peer Review": 16,
+  "Euphemisms for Plagiarism": 12,
+  "Computer-Aided Content or Computer-Generated Content": 12,
+  "Plagiarism of/in Article": 11,
+  "Plagiarism of Text": 10,
+  "Duplication of/in Image": 7,
+  "Concerns/Issues about Authorship/Affiliation": 7,
+  "Concerns/Issues about Human Subject Welfare": 7,
+  "Investigation by Company/Institution": 7,
+  "Notice - Limited or No Information": 7,
+  "Concerns/Issues about Article": 5,
+  "Error in Text": 5,
+  "Upgrade/Update of Prior Notice(s)": 5,
+  "Removed": 5,
+  "Informed/Patient Consent - None/Withdrawn": 4,
+  "Error by Journal/Publisher": 4,
+  "Retract and Replace": 3,
+  "Concerns/Issues about Methods": 3,
+  "Concerns/Issues about Third Party Involvement": 3,
+  "Breach of Policy by Author": 3
+ },
+ "철회_사기형사유_있음": 67,
+ "철회_질사유_있음": 51,
+ "철회_질사유만_사기형없음": 17,
+ "철회_둘다없음": 26,
+ "질사유만_목록": [
+  {
+   "RetractionDate": "10/14/2024 0:00",
+   "Journal": "PLoS One",
+   "Publisher": "PLoS",
+   "Title": "Development and Validation of a Microarray for the Investigation of the CAZymes Encoded by the Human Gut Microbiome",
+   "Reason": "Concerns/Issues about Data;Concerns/Issues about Human Subject Welfare;Conflict of Interest;Investigation by Company/Institution;Investigation by Journal/Publisher;Objections by Author(s);Upgrade/Update of Prior Notice(s);"
+  },
+  {
+   "RetractionDate": "10/22/2025 0:00",
+   "Journal": "Heliyon",
+   "Publisher": "Elsevier - Cell Press",
+   "Title": "Beyond correlation: Understanding the causal link between microbiome and plant health",
+   "Reason": "Concerns/Issues about Referencing/Attributions;Investigation by Journal/Publisher;Objections by Author(s);Unreliable Results and/or Conclusions;"
+  },
+  {
+   "RetractionDate": "12/13/2022 0:00",
+   "Journal": "Microbiology Spectrum",
+   "Publisher": "American Society for Microbiology",
+   "Title": "Gut Microbiota Mediates the Therapeutic Effect of Monoclonal Anti-TLR4 Antibody on Acetaminophen-Induced Acute Liver Injury in Mice",
+   "Reason": "Error in Methods;Error in Text;Retract and Replace;"
+  },
+  {
+   "RetractionDate": "12/2/2024 0:00",
+   "Journal": "Journal of Animal Science and Biotechnology",
+   "Publisher": "Springer - Biomed Central (BMC)",
+   "Title": "Dietary garcinol supplementation improves diarrhea and intestinal barrier function associated with its modulation of gut microbiota in weaned piglets",
+   "Reason": "Concerns/Issues about Data;Concerns/Issues about Results and/or Conclusions;Investigation by Company/Institution;Unreliable Data;Unreliable Results and/or Conclusions;"
+  },
+  {
+   "RetractionDate": "2/14/2024 0:00",
+   "Journal": "Scientific Reports",
+   "Publisher": "Springer - Nature Publishing Group",
+   "Title": "Rifaximin alters gut microbiota profile, but does not affect systemic inflammation - a randomized controlled trial in common variable immunodeficiency",
+   "Reason": "Concerns/Issues about Data;Error in Data;"
+  },
+  {
+   "RetractionDate": "2/24/2026 0:00",
+   "Journal": "Animals",
+   "Publisher": "MDPI",
+   "Title": "Malted Barley as a Potential Feed Supplementation for the Reduction of Enteric Methane Emissions, Rumen Digestibility, and Microbiome Community Changes in Laboratory Conditions",
+   "Reason": "Concerns/Issues about Data;Investigation by Journal/Publisher;Lack of Approval from Third Party;Removed;"
+  },
+  {
+   "RetractionDate": "3/20/2018 0:00",
+   "Journal": "PLoS One",
+   "Publisher": "PLoS",
+   "Title": "Microbiome restoration diet improves digestion, cognition and physical and emotional wellbeing",
+   "Reason": "Concerns/Issues about Data;Concerns/Issues about Results and/or Conclusions;Objections by Author(s);"
+  },
+  {
+   "RetractionDate": "4/13/2026 0:00",
+   "Journal": "PLoS One",
+   "Publisher": "PLoS",
+   "Title": "Plant and Fungal Diversity in Gut Microbiota as Revealed by Molecular and Culture Investigations",
+   "Reason": "Concerns/Issues about Human Subject Welfare;Concerns/Issues about Results and/or Conclusions;Investigation by Company/Institution;Investigation by Journal/Publisher;Lack of IRB/IACUC Approval and/or Compliance;Unreliable Results and/or Conclusions;Upgrade/Update of Prior Notice(s);"
+  },
+  {
+   "RetractionDate": "4/6/2016 0:00",
+   "Journal": "The Plant Cell",
+   "Publisher": "American Society of Plant Biologists",
+   "Title": "RAP, the sole octotricopeptide repeat protein in Arabidopsis, is required for chloroplast 16S rRNA maturation",
+   "Reason": "Concerns/Issues about Data;Error in Materials;Error in Methods;"
+  },
+  {
+   "RetractionDate": "5/3/2023 0:00",
+   "Journal": "Frontiers in Microbiology",
+   "Publisher": "Frontiers",
+   "Title": "Microbiome-Based Hypothesis on Ivermectin's Mechanism in COVID-19: Ivermectin Feeds Bifidobacteria to Boost Immunity",
+   "Reason": "Concerns/Issues about Data;Concerns/Issues about Results and/or Conclusions;Unreliable Results and/or Conclusions;Upgrade/Update of Prior Notice(s);"
+  },
+  {
+   "RetractionDate": "6/12/2024 0:00",
+   "Journal": "Environmental Microbiome",
+   "Publisher": "Springer - Biomed Central (BMC)",
+   "Title": "Metagenome-assembled genomes infer potential microbial metabolism in alkaline sulphidic tailings",
+   "Reason": "Concerns/Issues about Data;Lack of Approval from Company/Institution;Legal Reasons and/or Threats;"
+  },
+  {
+   "RetractionDate": "6/26/2024 0:00",
+   "Journal": "Nature",
+   "Publisher": "Springer - Nature Publishing Group",
+   "Title": "Microbiome analyses of blood and tissues suggest cancer diagnostic approach",
+   "Reason": "Concerns/Issues about Data;Investigation by Journal/Publisher;Investigation by Third Party;Unreliable Results and/or Conclusions;"
+  },
+  {
+   "RetractionDate": "7/16/2025 0:00",
+   "Journal": "Heliyon",
+   "Publisher": "Elsevier - Cell Press",
+   "Title": "Alterations in gut microbiota of hyperthyroidism rats and the therapeutic effects of Radix Scrophulariae: A study based on fecal metabolomics and 16S rRNA gene sequencing analysis",
+   "Reason": "Concerns/Issues about Data;Original Data and/or Images not Provided and/or not Available;"
+  },
+  {
+   "RetractionDate": "7/31/2026 0:00",
+   "Journal": "Science of The Total Environment",
+   "Publisher": "Elsevier",
+   "Title": "The wastewater microbiome: A novel insight for COVID-19 surveillance",
+   "Reason": "Concerns/Issues about Authorship/Affiliation;Investigation by Journal/Publisher;Objections by Author(s);Unreliable Results and/or Conclusions;"
+  },
+  {
+   "RetractionDate": "7/7/2025 0:00",
+   "Journal": "Frontiers in Microbiology",
+   "Publisher": "Frontiers",
+   "Title": "Deciphering the urinary microbiota repertoire by culturomics reveals mostly anaerobic bacteria from the gut",
+   "Reason": "Investigation by Journal/Publisher;Lack of IRB/IACUC Approval and/or Compliance;Objections by Author(s);Unreliable Results and/or Conclusions;"
+  },
+  {
+   "RetractionDate": "8/26/2024 0:00",
+   "Journal": "Childhood Obesity",
+   "Publisher": "Mary Ann Liebert",
+   "Title": "Body Mass Index and Gut Microbiome: A Cluster-Randomized, Controlled, Pilot Feasibility Study",
+   "Reason": "Concerns/Issues about Data;Concerns/Issues about Results and/or Conclusions;Investigation by Journal/Publisher;Investigation by Third Party;Objections by Author(s);Unreliable Results and/or Conclusions;"
+  },
+  {
+   "RetractionDate": "9/7/2025 0:00",
+   "Journal": "Frontiers in Microbiology",
+   "Publisher": "Frontiers",
+   "Title": "The Variation of Nasal Microbiota Caused by Low Levels of Gaseous Ammonia Exposure in Growing Pigs",
+   "Reason": "Concerns/Issues about Article;Investigation by Journal/Publisher;Investigation by Third Party;Objections by Author(s);Unreliable Results and/or Conclusions;"
+  }
+ ],
+ "피부낱말_줄": [
+  {
+   "RetractionNature": "Retraction",
+   "RetractionDate": "10/8/2025 0:00",
+   "Journal": "Skin Research and Technology",
+   "Title": "Gut microbiota, skin microbiota, and alopecia areata: A Mendelian randomization study",
+   "Reason": "Compromised Peer Review;Concerns/Issues about Methods;Concerns/Issues about Results and/or Conclusions;Investigation by Journal/Publisher;Objections by Author(s);Unreliable Results and/or Conclusions;"
+  },
+  {
+   "RetractionNature": "Retraction",
+   "RetractionDate": "2/27/2021 0:00",
+   "Journal": "Journal of Family Medicine and Primary Care",
+   "Title": "The role of gut microbiome in the pathogenesis of psoriasis and the therapeutic effects of probiotics",
+   "Reason": "Plagiarism of/in Article;"
+  }
+ ]
+}
