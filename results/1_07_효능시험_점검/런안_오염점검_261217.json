@@ -1,0 +1,182 @@
+{
+ "method": "코드 6 과 같은 심도-상관(스피어만 · 검출률 50 % 이상 · BH · rho<=-0.30 & q<0.05)",
+ "region": [
+  "V3-V4"
+ ],
+ "by_timepoint": {
+  "0W": {
+   "n": 25,
+   "depth_median": 29878.0,
+   "n_genus_screened": 104,
+   "suspect": [],
+   "six": {
+    "Acetobacter": {
+     "genus": "Acetobacter",
+     "detect_pct": 100.0,
+     "median_pct": 4.405,
+     "rho_depth": 0.287,
+     "p": 0.16434331549306572,
+     "q_bh": 0.4273
+    },
+    "Akkermansia": {
+     "genus": "Akkermansia",
+     "detect_pct": 100.0,
+     "median_pct": 4.712,
+     "rho_depth": 0.342,
+     "p": 0.093943716848048,
+     "q_bh": 0.3027
+    },
+    "Bacteroides": {
+     "genus": "Bacteroides",
+     "detect_pct": 100.0,
+     "median_pct": 2.198,
+     "rho_depth": 0.473,
+     "p": 0.016922533876749943,
+     "q_bh": 0.1501
+    },
+    "Lachnospiraceae NK4A136 group": {
+     "genus": "Lachnospiraceae NK4A136 group",
+     "detect_pct": 100.0,
+     "median_pct": 3.078,
+     "rho_depth": 0.482,
+     "p": 0.014619098711298687,
+     "q_bh": 0.1501
+    },
+    "Sphingomonas": {
+     "genus": "Sphingomonas",
+     "detect_pct": 100.0,
+     "median_pct": 16.62,
+     "rho_depth": 0.323,
+     "p": 0.1151950060516776,
+     "q_bh": 0.3328
+    },
+    "Wolbachia": {
+     "genus": "Wolbachia",
+     "detect_pct": 100.0,
+     "median_pct": 27.149,
+     "rho_depth": 0.3,
+     "p": 0.14511308137364484,
+     "q_bh": 0.3972
+    }
+   },
+   "six_not_screened": []
+  },
+  "2W": {
+   "n": 25,
+   "depth_median": 24442.0,
+   "n_genus_screened": 62,
+   "suspect": [],
+   "six": {
+    "Sphingomonas": {
+     "genus": "Sphingomonas",
+     "detect_pct": 96.0,
+     "median_pct": 0.218,
+     "rho_depth": -0.057,
+     "p": 0.7869578479689024,
+     "q_bh": 0.8472
+    }
+   },
+   "six_not_screened": [
+    "Acetobacter",
+    "Akkermansia",
+    "Bacteroides",
+    "Lachnospiraceae NK4A136 group",
+    "Wolbachia"
+   ]
+  },
+  "4W": {
+   "n": 25,
+   "depth_median": 47764.0,
+   "n_genus_screened": 63,
+   "suspect": [],
+   "six": {
+    "Akkermansia": {
+     "genus": "Akkermansia",
+     "detect_pct": 68.0,
+     "median_pct": 0.003,
+     "rho_depth": 0.168,
+     "p": 0.42288595303021603,
+     "q_bh": 0.8951
+    },
+    "Sphingomonas": {
+     "genus": "Sphingomonas",
+     "detect_pct": 100.0,
+     "median_pct": 0.263,
+     "rho_depth": -0.355,
+     "p": 0.08126735918803071,
+     "q_bh": 0.8286
+    },
+    "Wolbachia": {
+     "genus": "Wolbachia",
+     "detect_pct": 96.0,
+     "median_pct": 0.037,
+     "rho_depth": 0.28,
+     "p": 0.17521838241225215,
+     "q_bh": 0.8286
+    }
+   },
+   "six_not_screened": [
+    "Acetobacter",
+    "Bacteroides",
+    "Lachnospiraceae NK4A136 group"
+   ]
+  }
+ },
+ "all_samples_confounded": {
+  "n": 75,
+  "depth_median": 31479.0,
+  "n_genus_screened": 62,
+  "suspect": [],
+  "six": {
+   "Acetobacter": {
+    "genus": "Acetobacter",
+    "detect_pct": 54.7,
+    "median_pct": 0.005,
+    "rho_depth": -0.079,
+    "p": 0.5011260915726993,
+    "q_bh": 0.8977
+   },
+   "Akkermansia": {
+    "genus": "Akkermansia",
+    "detect_pct": 62.7,
+    "median_pct": 0.019,
+    "rho_depth": 0.034,
+    "p": 0.7718706899466427,
+    "q_bh": 0.8977
+   },
+   "Bacteroides": {
+    "genus": "Bacteroides",
+    "detect_pct": 61.3,
+    "median_pct": 0.041,
+    "rho_depth": -0.08,
+    "p": 0.49769696300718985,
+    "q_bh": 0.8977
+   },
+   "Lachnospiraceae NK4A136 group": {
+    "genus": "Lachnospiraceae NK4A136 group",
+    "detect_pct": 56.0,
+    "median_pct": 0.011,
+    "rho_depth": 0.054,
+    "p": 0.646242877498967,
+    "q_bh": 0.8977
+   },
+   "Sphingomonas": {
+    "genus": "Sphingomonas",
+    "detect_pct": 98.7,
+    "median_pct": 0.584,
+    "rho_depth": -0.132,
+    "p": 0.25747178583521957,
+    "q_bh": 0.8977
+   },
+   "Wolbachia": {
+    "genus": "Wolbachia",
+    "detect_pct": 81.3,
+    "median_pct": 0.54,
+    "rho_depth": -0.026,
+    "p": 0.8222917995904799,
+    "q_bh": 0.8977
+   }
+  },
+  "six_not_screened": []
+ }
+}
