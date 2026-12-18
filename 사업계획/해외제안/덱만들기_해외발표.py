@@ -3,12 +3,15 @@
 
     python -I 덱만들기_해외발표.py [출력파일이름]            # 영어 덱(발표용)
     python -I 덱만들기_해외발표.py [출력파일이름] --ko       # 한국어 덱(팀원 이해용 · 노트 = 한국어 번역)
-    python -I 덱만들기_해외발표.py [출력파일이름] --lite     # 예비 장 축소판(--ko 와 함께 써도 됨)
+    python -I 덱만들기_해외발표.py [출력파일이름] --lite     # 학술 예비 축소판(--ko 와 함께 써도 됨)
+    python -I 덱만들기_해외발표.py [출력파일이름] --pitch    # 피칭판(예비 장 = Ref1 · Ref2 만 · --ko 와 함께 써도 됨)
 
 노트 = 대본 v3(해외발표_7분_대본_v3_261218.md) · 한국어 번역(해외발표_7분_대본_v3_한국어_261218.md). 대본을 고치면 다시 돌린다.
 화면 글은 이 파일의 TXT(언어별)에 있다 — 두 언어의 장 · 그림 · 강조 자리는 같다. 한국어 덱의 목표 초는 영어 발표 기준.
-예비 장(12/19 팀 결정 B안 · 독립 검토 셋 반영): A0 한 장 요약 · A1 새로운가 · A2 45.7 % · A3 런은 어디서 · A4 얼마나 흔한가 · A5 한계 · P 가격 · F 양식 견본 + B1 원 논문 · B3 싱가포르 출처.
-축소판(--lite): A0 · P · F · B1 · A2 · A5 · B3. 발표 중 숫자+Enter 로 그 장으로 바로 간다.
+판 이름: 피칭판(= 팀 말 A안 · --pitch) · 학술 예비판(= B안 · 기본) · 학술 예비 축소판(--lite). 세 판의 본문 9장은 같다 — 다른 것은 뒤에 붙는 예비 장뿐.
+예비 장(12/19 팀 결정 B안 · 독립 검토 셋 반영): R0 한 장 요약 · R1 새로운가 · R2 45.7 % · R3 런은 어디서 · R4 얼마나 흔한가 · R5 한계 · P 가격 · F 양식 견본 + Ref1 원 논문 · Ref2 싱가포르 출처.
+이름표: R = 연구(Research) · P = 가격 · F = 양식 · Ref = 출처 — A안 · B안과 글자가 겹치지 않게 12/19 바꿈(옛 A0–A5 · B1 · B3).
+학술 예비 축소판(--lite): R0 · P · F · Ref1 · R2 · R5 · Ref2. 발표 중 숫자+Enter 로 그 장으로 바로 간다.
 화면 규칙은 화면 구성 v3(R1–R13) 그대로: 장마다 결론 제목 · 강조색 한 곳 · 그림 하나 · 화면 글 25단어 안팎 · 화면 말 = 대본 말.
 옛 덱 v1(전문가 대상 9장)은 이 스크립트의 git 이력으로 다시 만들 수 있다(커밋 bd37c3a).
 덱 조작: (주소 끝에 ?notes) → / Space 다음 · ← 이전 · N 노트 · S 짧은 판/전체판 · T 연습 타이머 · R 처음부터 · L 장별 기록 · F 전체 화면.
@@ -22,7 +25,7 @@ ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 LANG = "ko" if "--ko" in sys.argv else "en"
 SCRIPT_EN = HERE / "해외발표_7분_대본_v3_261218.md"
 SCRIPT_KO = HERE / "해외발표_7분_대본_v3_한국어_261218.md"
-OUT = HERE / (ARGS[0] if ARGS else ("해외발표_덱_v2_한국어.html" if LANG == "ko" else "해외발표_덱_v2.html"))
+OUT = HERE / (ARGS[0] if ARGS else ("해외발표_덱_한국어.html" if LANG == "ko" else "해외발표_덱.html"))
 
 ACCENT, INK, SUB, LINE = "#C2410C", "#111827", "#374151", "#6B7280"
 WPM = 110
@@ -416,7 +419,8 @@ SLIDES = [
 <p class="team">{T['s9_contact']}</p></section>''',
 ]
 
-LITE = "--lite" in sys.argv  # 예비 장 축소판: A0 · P · F · B1 · A2 · A5 · B3 (12/19 검토 반영 — B2 대신 A2)
+PITCH = "--pitch" in sys.argv  # 피칭판: Ref1 · Ref2 만 (12/19 — 옛 덱 v3 자리를 고친 본문으로 바꿈)
+LITE = "--lite" in sys.argv  # 학술 예비 축소판: R0 · P · F · Ref1 · R2 · R5 · Ref2 (12/19 검토 반영 — 옛 B2 대신 R2)
 
 
 def a_head(k):
@@ -442,15 +446,15 @@ def rows(r):
 
 
 BK = {
-    "A0": a_head("a0") + a0_fig() + lim("a0"),
-    "A1": a_head("a1") + '<ul class="src">' + "".join(f"<li>{x}</li>" for x in T["a1"]) + "</ul>" + lim("a1"),
-    "A2": a_head("a2") + f'<table class="tb"><tr>' + "".join(f"<th>{h}</th>" for h in T["a2_h"]) + "</tr>"
+    "R0": a_head("a0") + a0_fig() + lim("a0"),
+    "R1": a_head("a1") + '<ul class="src">' + "".join(f"<li>{x}</li>" for x in T["a1"]) + "</ul>" + lim("a1"),
+    "R2": a_head("a2") + f'<table class="tb"><tr>' + "".join(f"<th>{h}</th>" for h in T["a2_h"]) + "</tr>"
           + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in x) + "</tr>" for x in T["a2_r"]) + "</table>"
           + f'<p class="tagline">{T["a2_tag"]}</p>' + lim("a2"),
-    "A3": a_head("a3") + f'<p class="hdrlab">{T["a3_hdr_lab"]}</p><p class="hdr">@ERR5924097.1 M04177:<b>242</b>:000000000-CW4R9:1:1101:10009:15073/1</p>'
+    "R3": a_head("a3") + f'<p class="hdrlab">{T["a3_hdr_lab"]}</p><p class="hdr">@ERR5924097.1 M04177:<b>242</b>:000000000-CW4R9:1:1101:10009:15073/1</p>'
           + rows(T["a3_rows"]) + f'<p class="l2" style="font-size:22px;margin-top:16px">{T["a3_extra"]}</p>' + lim("a3"),
-    "A4": a_head("a4") + rows(T["a4_rows"]) + lim("a4"),
-    "A5": a_head("a5") + '<ul class="src">' + "".join(f"<li>{x}</li>" for x in T["a5"]) + "</ul></section>",
+    "R4": a_head("a4") + rows(T["a4_rows"]) + lim("a4"),
+    "R5": a_head("a5") + '<ul class="src">' + "".join(f"<li>{x}</li>" for x in T["a5"]) + "</ul></section>",
     "P": f'<section class="slide backup"><div class="strip"><span class="on">{T["p_strip"]}</span></div>\n<h1>{T["p_title"]}</h1>'
          + '<div class="tiles flow">' + '<div class="farr">→</div>'.join(
              f'<div class="tile{" key" if n == 1 else ""}" style="width:330px;height:220px;font-size:26px"><div class="tt">{a}</div><div class="ts" style="font-size:22px">{b}</div></div>'
@@ -460,31 +464,24 @@ BK = {
          + '<table class="tb2 tbf"><tr>' + "".join(f"<th>{h}</th>" for h in T["f_h"]) + "</tr>"
          + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in x) + "</tr>" for x in T["f_r"]) + "</table>"
          + f'<p class="note">{T["f_note"]}</p></section>',
-    "B1": f'''<section class="slide backup"><div class="strip"><span class="on">{T['backup']}</span></div>
+    "Ref1": f'''<section class="slide backup"><div class="strip"><span class="on">{T['backup']}</span></div>
 <h1>{T['b1_title']}</h1>
 <div class="two"><div><h2>{T['b1_rep']}</h2>
 <p><i>Cutibacterium</i> 10.01% → 19.61% → 26.41%</p><p><i>Staphylococcus</i> 6.08% → 19.59% → 14.62%</p>
 <p class="q">{T['b1_q']}</p></div>
 <div><h2>{T['b1_runs']}</h2>{''.join(f'<p>{x}</p>' for x in T['b1_rl'])}</div></div>
 <p class="concl">{T['b1_concl']}</p></section>''',
-    "B2_unused": f'''<section class="slide backup"><div class="strip"><span class="on">{T['backup']}</span></div>
-<h1>{T['b2_title']}</h1>
-<table class="tb"><tr><th></th><th>{T['b2_h'][0]}</th><th>{T['b2_h'][1]}</th></tr>
-<tr><td>{T['b2_r'][0]}</td><td>45.7%</td><td>39.8%</td></tr>
-<tr><td>{T['b2_r'][1]}</td><td>25.7%</td><td>35.2%</td></tr>
-<tr><td>{T['b2_r'][2]}</td><td>12.8%</td><td>64.1%</td></tr></table>
-<p class="tagline">{T['b2_tag']}</p></section>''',
-    "B3": f'''<section class="slide backup"><div class="strip"><span class="on">{T['backup']}</span></div>
+    "Ref2": f'''<section class="slide backup"><div class="strip"><span class="on">{T['backup']}</span></div>
 <h1>{T['b3_title']}</h1>
 <ul class="src">{''.join(f'<li>{x}</li>' for x in T['b3'])}</ul></section>''',
 }
-ORDER = ["A0", "P", "F", "B1", "A2", "A5", "B3"] if LITE else ["A0", "A1", "A2", "A3", "A4", "A5", "P", "F", "B1", "B3"]
+ORDER = ["Ref1", "Ref2"] if PITCH else ["R0", "P", "F", "Ref1", "R2", "R5", "Ref2"] if LITE else ["R0", "R1", "R2", "R3", "R4", "R5", "P", "F", "Ref1", "Ref2"]
 SLIDES += [BK[k].replace('<span class="on">', f'<span class="on">{k} · ', 1) for k in ORDER]
 
 KO = [
     "볼 것: 제목. 제품 이름은 ‘시퀀싱 전 점검(pre-sequencing check)’ 하나 — 배정표 · 런 기록 양식 · 시험용 데이터는 그 안의 부품. 요청 미리.",
     "볼 것: ‘여러 시퀀싱 런’ 칸 → 그래서 비교 집단이 다른 런에 갈 수 있다(제목). 숫자 단위: 참가자 · 사람 · 기록. 태아 오보는 줄일 후보(✂2).",
-    "볼 것: ≠ 와 ‘confounded’ — 이 장에서 이름을 붙인다. 0주 25 · 4주 25 모두 각각 한 런(75/75). 원 논문 결론은 예비 B1.",
+    "볼 것: ≠ 와 ‘confounded’ — 이 장에서 이름을 붙인다. 0주 25 · 4주 25 모두 각각 한 런(75/75). 원 논문 결론은 예비 Ref1.",
     "볼 것: 점선 칸. 싱가포르 CGO 구절은 줄일 후보(✂3). ‘confounded’ 하나로 씀(‘fully’ 안 씀).",
     "볼 것: ✗ Confounded = 3장의 시험. 양식 · 시험용 데이터는 전체판에서만 말로(✂4).",
     "볼 것: 23칸(= 5장의 ‘확인 불가’) → 그래서 런 기록 양식(마지막 줄). 1 교란 · 1 부분 교란 · ‘흔하다’고 하지 않는다.",
@@ -493,21 +490,24 @@ KO = [
     "볼 것: 강조된 줄 = 실제 요청(무료로 함께). 제목 질문은 대본 첫마디 · 결론 문장은 화면에 없이 말로만. 유료 약속 질문 아님.",
 ]
 KO_BK = {
-    "A0": "예비(학술 · 12/19 팀 결정 B안) — ‘학생들이 무엇을 했나’에 30초로 답하는 한 장(팀원이 말한 학술 버전). 한계 한 줄 포함.",
-    "A1": "예비(학술) — ‘원래 하는 일 아니냐 · 새로운가’. STORMS 4.13 · STREAMS 6.6 은 보고만(E160 · E161) · 보정 한계(E166 · E167) · 정도관리는 정확도(E169 · E170 · E173).",
-    "A2": "예비(학술) — ‘45.7 % 는 런이냐 시점이냐’: 가를 수 없다는 것이 우리 주장 · 교란 판단은 배정(25/25 · 25/25)에서 나옴 · 45.7 % 는 크기일 뿐(E93 · E94).",
-    "A3": "예비(학술) — ‘처리된 표로 런을 어떻게 알았나’: 런은 원자료 헤더(code 24 · 26 · 헤더는 12/17 다시 받은 ERR5924097) · 표는 크기에만 · 표 처리는 우리가 정하지 않음.",
-    "A4": "예비(학술) — ‘얼마나 흔하냐’: 빈도는 말하지 않음 · 23/48 은 볼 수조차 없음 · 판정 규칙은 세어 보기 전에 고정(E103 · E104).",
-    "A5": "예비(학술) — 한계 모음. 질문 전에 먼저 말해도 된다.",
+    "R0": "예비(학술 · 12/19 팀 결정 B안 = 학술 예비판) — ‘학생들이 무엇을 했나’에 30초로 답하는 한 장(팀원이 말한 학술 버전). 한계 한 줄 포함.",
+    "R1": "예비(학술) — ‘원래 하는 일 아니냐 · 새로운가’. STORMS 4.13 · STREAMS 6.6 은 보고만(E160 · E161) · 보정 한계(E166 · E167) · 정도관리는 정확도(E169 · E170 · E173).",
+    "R2": "예비(학술) — ‘45.7 % 는 런이냐 시점이냐’: 가를 수 없다는 것이 우리 주장 · 교란 판단은 배정(25/25 · 25/25)에서 나옴 · 45.7 % 는 크기일 뿐(E93 · E94).",
+    "R3": "예비(학술) — ‘처리된 표로 런을 어떻게 알았나’: 런은 원자료 헤더(code 24 · 26 · 헤더는 12/17 다시 받은 ERR5924097) · 표는 크기에만 · 표 처리는 우리가 정하지 않음.",
+    "R4": "예비(학술) — ‘얼마나 흔하냐’: 빈도는 말하지 않음 · 23/48 은 볼 수조차 없음 · 판정 규칙은 세어 보기 전에 고정(E103 · E104).",
+    "R5": "예비(학술) — 한계 모음. 질문 전에 먼저 말해도 된다.",
     "P": "예비(사업) — ‘얼마냐 · 어떻게 돈을 버나’. 가격 가설(사업계획서 3-1 · 질의응답 카드) · 뼈대는 정기 이용 · 공공 계약.",
     "F": "예비(사업) — ‘그 양식이 어떻게 생겼나’. 값은 07 원자료 헤더(12/17 다시 받음) · 날짜 · 대조는 공개 자료에 없음(E104 — 07 음성 대조 0).",
-    "B1": "예비 — 질문이 나올 때만(12/18 팀 결정: 예비 장으로 둠 · 특정 회사 시험의 결론을 짚는 장). 원문 PMC8494714(재대조 ✅).",
-    "B2_unused": "예비 — ‘45.7 % 는 어떤 지표?’ 질문용(E93 · E94).",
-    "B3": "예비 — 싱가포르 숫자의 출처 질문용(`싱가포르_확인_261218.md`).",
+    "Ref1": "예비 — 질문이 나올 때만(12/18 팀 결정: 예비 장으로 둠 · 특정 회사 시험의 결론을 짚는 장). 원문 PMC8494714(재대조 ✅).",
+    "Ref2": "예비 — 싱가포르 숫자의 출처 질문용(`싱가포르_확인_261218.md`).",
 }
 KO += [KO_BK[k] for k in ORDER]
+TITLE_KEY = {"R0": "a0_title", "R1": "a1_title", "R2": "a2_title", "R3": "a3_title", "R4": "a4_title", "R5": "a5_title",
+             "P": "p_title", "F": "f_title", "Ref1": "b1_title", "Ref2": "b3_title"}
+
+
 def _bt(k):
-    return T["p_title"] if k == "P" else T["f_title"] if k == "F" else T[("a%s_title" % k[1]) if k[0] == "A" else ("b%s_title" % k[1])]
+    return T[TITLE_KEY[k]]
 
 
 notes += [{"head": k + " · " + _bt(k), "html": "<p>(질문이 나올 때만 · 대본 없음)</p>", "short": 0, "target": 0} for k in ORDER]
