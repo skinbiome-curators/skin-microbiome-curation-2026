@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""해외 발표 덱(HTML 한 파일) 만들기 — 싱가포르 사업 피칭 9장(덱 v8 · 대본 v3 · 판 번호는 고칠 때마다 +1).
+"""해외 발표 덱(HTML 한 파일) 만들기 — 싱가포르 사업 피칭 9장(덱 v9 · 대본 v3 · 판 번호는 고칠 때마다 +1).
 
 화면 디자인 = 박세준 개선버전(해외발표_덱_개선버전_한국어_261219.html · 커밋 61e69a8 · 12/19 정리로 지움 — git 이력)을 옮김(12/19 팀 결정) · 글꼴 · 삽화 = 덱_자료/ (글꼴은 덱마다 쓰인 글자만 잘라 넣음).
 
@@ -89,7 +89,7 @@ TXT = {
             ("Asian Skin Microbiome Programme", "Thousands", "of people", "healthy Singaporeans"),
             ("Korea's national programme", "15,000+", "records", "next-phase target")],
         s2_gap="→ many sequencing runs", s2_tag="A*STAR GIS (2025) · A*STAR (2022) · KDCA (2026)",
-        s3_title="We cannot tell the product effect from the run", s3_before="Before (week 0)", s3_after="After (week 4)",
+        s3_title="We cannot tell the product effect from the run effect", s3_before="Before (week 0)", s3_after="After (week 4)",
         s3_n="25 samples", s3_conf="confounded",
         s3_take="of the variation across all 75 samples (weeks 0, 2, 4) — explained by time point and run together",
         s3_tag="PERMANOVA R², Bray–Curtis · published skincare trial · ENA PRJEB44885",
@@ -114,12 +114,12 @@ TXT = {
             ("gov", "National quality programmes", "")],
         s7_offer="Free: run record form and pre-sequencing check &nbsp;·&nbsp; <b>Paid, per study: post-sequencing report</b>",
         s8_title="We have already tested the check on 48 studies with public data",
-        s8=[("Run numbers", "read from raw data files"), ("Verdict rules", "set before counting"),
+        s8=[("Run numbers", "read from raw data files"), ("Verdict rules", "set in advance"),
             ("A confounded design", "found in a published trial")],
         s9_title="Could this help<br>your next study?",
         s9_concl="Record and check run allocation before sequencing.",
         s9_q="Who decides run allocation in your studies, and is it recorded?",
-        s9_try="Try the pre-sequencing check with us — your first post-sequencing report is free.", s9_contact="[contact]",
+        s9_try="Run the free pre-sequencing check with us — your first post-sequencing report is on us.", s9_contact="[contact]",
         b1_title="What the trial reported, and which runs it used",
         b1_q="“the skincare product appears to regulate the skin microbiome composition”",
         b1_concl="We cannot tell product from run. We are not saying the result is wrong.",
@@ -162,7 +162,7 @@ TXT = {
         a4_title="Four trials show it happens, not how often",
         a4_rows=[("48 skin studies with public data", "23 with no run information in public files"),
                  ("4 checkable product trials", "1 confounded · 1 partially confounded · 2 single run"),
-                 ("Verdict rules", "set before counting")],
+                 ("Verdict rules", "set in advance")],
         a4_lim="Limitation: we searched titles only, so we may have missed studies — we do not claim it is common.",
         a5_title="Our evidence is limited, public, and covers runs only",
         a5=["Small numbers: one confounded trial; 4 checkable product trials",
@@ -191,7 +191,7 @@ TXT = {
         strip=["문제", "해결", "사업", "요청"], backup="예비", badge="한국어 이해용 · 발표는 영어 덱으로",
         c_title="<em>시퀀싱 전 점검</em>이 마이크로바이옴 연구를 지킨다",
         c_lines=["비교할 집단마다 시퀀싱 런이 따로 정해지면, 제품 효과와 런 효과를 가를 수 없습니다.",
-                 "시퀀싱 전에 런 배정을 점검하면 이 실수를 막을 수 있습니다."],
+                 "시퀀싱 전에 런 배정을 점검하면 이 문제를 막을 수 있습니다."],
         c_ask="여러분의 다음 연구에 도움이 될까요?",
         c_ed=("마이크로바이옴 연구", "[팀 이름] · 동의대학교"),
         people=[("장수미", "조사·사업계획"), ("이승민", "발표"), ("박세준", "질의응답")],
@@ -225,13 +225,13 @@ TXT = {
             ("hospital", "병원 연구 코호트", ""),
             ("gov", "국가 정도관리 사업", "")],
         s7_offer="무료: 런 기록 양식 · 시퀀싱 전 점검 &nbsp;·&nbsp; <b>연구 한 건마다 유료: 시퀀싱 뒤 분석 보고서</b>",
-        s8_title="우리는 이미 공개 자료가 있는 연구 48건으로 점검을 시험해 봤다",
-        s8=[("런 번호", "원자료 파일 헤더에서 읽음"), ("판정 규칙", "세어 보기 전에 정함"),
+        s8_title="우리는 이미 공개 자료가 있는 연구 48건으로 점검을 시험해&nbsp;봤다",
+        s8=[("런 번호", "원자료 파일 헤더에서 읽음"), ("판정 규칙", "미리 정함"),
             ("교란된 설계", "발표된 시험에서 찾음")],
         s9_title="여러분의 다음 연구에<br>도움이 될까요?",
         s9_concl="시퀀싱 전에 런 배정을 기록하고 점검하세요.",
         s9_q="여러분의 연구에서는 누가 런 배정을 정하나요? 그 배정은 기록해 두나요?",
-        s9_try="시퀀싱 전 점검을 저희와 함께 해 보세요 — 첫&nbsp;연구의 분석 보고서는 무료입니다.", s9_contact="[연락처]",
+        s9_try="무료 시퀀싱 전 점검을 저희와 함께 해 보세요 — 첫&nbsp;연구의 분석 보고서도 무료입니다.", s9_contact="[연락처]",
         b1_title="시험이 보고한 변화와 실제 런 배정",
         b1_q="“스킨케어 제품이 피부 마이크로바이옴 구성을 조절하는 것으로 보인다” (원문 번역)",
         b1_concl="제품과 런을 가를 수 없다. 결과가 틀렸다고 말하지는 않는다.",
@@ -274,7 +274,7 @@ TXT = {
         a4_title="시험 4건으로는 일어난다는 것만 알 수 있고, 얼마나 잦은지는 모른다",
         a4_rows=[("공개 자료가 있는 피부 연구 48건", "23건은 공개 파일에 런 정보 없음"),
                  ("점검 가능한 제품 시험 4건", "교란 1 · 부분 교란 1 · 단일 런 2"),
-                 ("판정 규칙", "세어 보기 전에 정함")],
+                 ("판정 규칙", "미리 정함")],
         a4_lim="한계: 제목으로만 찾아 빠진 연구가 있을 수 있다 — 흔하다고 주장하지 않는다.",
         a5_title="우리 근거는 적고, 공개 자료뿐이며, 런만 다룬다",
         a5=["건수가 적다: 교란 시험 1건 · 점검 가능한 제품 시험 4건",
@@ -744,7 +744,7 @@ ASSET_CSS = ("@font-face{font-family:Deck;src:url('data:font/woff2;base64," + FO
 page = f"""<!DOCTYPE html>
 <html lang="{LANG}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{T['page_title']}</title>
-<!-- 초안 · 만든 때 {stamp} · 화면 디자인 = 박세준 개선버전(커밋 61e69a8) · 내용 = 덱 v4 + 12/19 결정(4장 도구 줄 · 7장 사업 줄) + 독립 검토 반영(v7) + 언어 · 마이크로바이옴 검토 반영(v8) · 노트 = {(SCRIPT_KO if LANG == 'ko' else SCRIPT_EN).name} · 다시 만들기 = 덱만들기_해외발표.py{' --ko' if LANG == 'ko' else ''}{' --lite' if LITE else ''}{' --pitch' if PITCH else ''} -->
+<!-- 초안 · 만든 때 {stamp} · 화면 디자인 = 박세준 개선버전(커밋 61e69a8) · 내용 = 덱 v4 + 12/19 결정(4장 도구 줄 · 7장 사업 줄) + 독립 검토 반영(v7) + 언어 · 마이크로바이옴 검토 반영(v8) + 포스터 · 대본 검토 반영(v9) · 노트 = {(SCRIPT_KO if LANG == 'ko' else SCRIPT_EN).name} · 다시 만들기 = 덱만들기_해외발표.py{' --ko' if LANG == 'ko' else ''}{' --lite' if LITE else ''}{' --pitch' if PITCH else ''} -->
 <!-- 삽화 세 장: AI 이미지 생성 그림(박세준 개선버전에서 가져와 크기만 줄임 · 덱_자료/README.md) · Illustrative only -->
 <!-- 글꼴: Pretendard(이 덱에 쓰인 글자만 남김) · {OFL} -->
 <style>{CSS}</style>
