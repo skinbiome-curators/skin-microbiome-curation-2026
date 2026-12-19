@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
-"""해외 발표 덱(HTML 한 파일) 만들기 — 싱가포르 사업 피칭 9장(v2 덱 · 대본 v3).
+"""해외 발표 덱(HTML 한 파일) 만들기 — 싱가포르 사업 피칭 9장(덱 v7 · 대본 v3 · 판 번호는 고칠 때마다 +1).
+
+화면 디자인 = 박세준 개선버전(해외발표_덱_개선버전_한국어_261219.html · 커밋 61e69a8 · 12/19 정리로 지움 — git 이력)을 옮김(12/19 팀 결정) · 글꼴 · 삽화 = 덱_자료/ (글꼴은 덱마다 쓰인 글자만 잘라 넣음).
 
     python -I 덱만들기_해외발표.py [출력파일이름]            # 영어 덱(발표용)
     python -I 덱만들기_해외발표.py [출력파일이름] --ko       # 한국어 덱(팀원 이해용 · 노트 = 한국어 번역)
@@ -12,11 +14,11 @@
 예비 장(12/19 팀 결정 B안 · 독립 검토 셋 반영): R0 한 장 요약 · R1 새로운가 · R2 45.7 % · R3 런은 어디서 · R4 얼마나 흔한가 · R5 한계 · P 가격 · F 양식 견본 + Ref1 원 논문 · Ref2 싱가포르 출처.
 이름표: R = 연구(Research) · P = 가격 · F = 양식 · Ref = 출처 — A안 · B안과 글자가 겹치지 않게 12/19 바꿈(옛 A0–A5 · B1 · B3).
 학술 예비 축소판(--lite): R0 · P · F · Ref1 · R2 · R5 · Ref2. 발표 중 숫자+Enter 로 그 장으로 바로 간다.
-화면 규칙은 화면 구성 v3(R1–R13) 그대로: 장마다 결론 제목 · 강조색 한 곳 · 그림 하나 · 화면 글 25단어 안팎 · 화면 말 = 대본 말.
+화면 규칙은 대본 v3 끝 «화면 규칙 R1–R13»(12/19 화면구성 v3 에서 옮김) 그대로: 장마다 결론 제목 · 강조색 한 곳 · 그림 하나 · 화면 글 25단어 안팎 · 화면 말 = 대본 말.
 옛 덱 v1(전문가 대상 9장)은 이 스크립트의 git 이력으로 다시 만들 수 있다(커밋 bd37c3a).
 덱 조작: (주소 끝에 ?notes) → / Space 다음 · ← 이전 · N 노트 · S 짧은 판/전체판 · T 연습 타이머 · R 처음부터 · L 장별 기록 · F 전체 화면.
 """
-import html, json, re, sys, datetime
+import base64, html, io, json, re, sys, datetime
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -75,73 +77,85 @@ if LANG == "ko":
 TXT = {
     "en": dict(
         strip=["Problem", "Solution", "Business", "Ask"], backup="Backup", badge="",
-        c_title="A pre-sequencing check protects microbiome studies",
+        c_title="A <em>pre-sequencing check</em> protects microbiome studies",
         c_lines=["The mistake: groups you compare end up on different sequencing runs",
                  "The fix: a pre-sequencing check"],
         c_ask="Ask: could it help your next study?",
-        c_team="[Team name] · Soomi Jang — research &amp; business plan · Seungmin Lee — pitch · Sejun Park — Q&amp;A · [University], Korea",
-        s2_title="In bigger studies, compared groups can end up on different runs",
-        s2=[("6,000+", "participants · GLOW (IMH, TTSH, NHG Polyclinics)"), ("Thousands", "of people · Asian Skin Microbiome Programme"),
-            ("15,000+", "records · Korea national programme, next phase")],
-        s2_gap="Many sequencing runs", s2_tag="A*STAR · KDCA",
+        c_ed=("Microbiome research", "[Team name] · Dong-eui University, Korea"),
+        people=[("Soomi Jang", "research &amp; business plan"), ("Seungmin Lee", "pitch"), ("Sejun Park", "Q&amp;A")],
+        alt_hero="Illustration of skin bacteria", alt_hand="Illustration of a gloved hand checking an allocation table",
+        s2_title="In bigger studies, compared groups can end up on <em>different runs</em>",
+        s2=[("GLOW, Singapore", "6,000+", "participants", "IMH · TTSH · NHG Polyclinics"),
+            ("Asian Skin Microbiome Programme", "Thousands", "of people", "healthy Singaporeans"),
+            ("Korea national programme", "15,000+", "records", "next-phase target")],
+        s2_gap="→ many sequencing runs", s2_tag="A*STAR GIS (2025) · A*STAR (2022) · KDCA (2026)",
         s3_title="We cannot tell the product effect from the run", s3_before="Before (week 0)", s3_after="After (4 weeks)",
         s3_n="25 samples", s3_conf="confounded",
-        s3_cap='Time point and run together explain <b class="num2">45.7%</b> of the differences between samples',
-        s3_tag="Public skincare trial · ENA PRJEB44885",
-        s4_title="We found no check of run allocation before sequencing",
-        s4=[("Batch correction", "after sequencing", "✗ if confounded"),
-            ("External quality assessment", "clinical laboratories", "✓ accuracy"),
-            ("Reporting guidelines", "STORMS · STREAMS", "report after the fact"),
-            ("Which samples go on which run, before sequencing", "", "no check found")],
+        s3_take="of the differences between all 75 samples (weeks 0, 2, 4) — explained by time point and run together",
+        s3_tag="PERMANOVA R², Bray–Curtis · public skincare trial · ENA PRJEB44885",
+        s4_title="Randomisation tools exist, but we found no check of the actual run allocation",
+        s4_h=["Existing approach", "What it does"],
+        s4=[("Batch correction", "after sequencing — fails if confounded"),
+            ("External quality assessment", "accuracy only"),
+            ("Reporting guidelines", "STORMS · STREAMS — report after the fact"),
+            ("Randomisation tools", "OSAT · Omixer — design a layout")],
+        s4_gap="Checking which samples go on which run", s4_gap_p="the actual allocation, before sequencing — not found in our search",
         s5_title="The allocation table gives a verdict before sequencing", weeks=["Week 0", "Week 2", "Week 4"],
-        chips=["✓ One run", "✓ Balanced", "△ Partly confounded", "✗ Confounded", "? Cannot check"], s5_cap="▲ the trial on slide 3",
-        s5_unit="numbers = samples on each run",
+        chips=["✓ One run", "✓ Balanced", "△ Partly confounded", "✗ Confounded", "? Cannot check"], s5_cap="Verdict · the trial on slide 3",
+        s5_verdict="Confounded", s5_why="Each run held samples from one time point only.",
+        s5_unit="ENA PRJEB44885 · numbers = samples on each run",
         s6_title="23 of 48 public studies lost the run information we need", s6_leg="? Cannot check — run information lost (23)",
-        s6_line="Product trials we could check: 1 of 4 confounded, 1 partly confounded",
+        s6_of=" / 48", s6_p="no run information left — cannot check",
+        s6_line="Product trials we could check: 1&nbsp;of&nbsp;4&nbsp;confounded, 1&nbsp;partly&nbsp;confounded",
         s6_next="→ So we record runs: the run record form",
         s7_title="Most needed by teams that use outside sequencing labs",
-        s7=[("①", "Outside sequencing labs", "hundreds to thousands of samples a month (AMILI)"),
-            ("②", "Hospital research cohorts", ""),
-            ("③", "National quality programmes", "")],
-        s7_offer="Form free · Check US$330–650 per study · First study free",
+        s7=[("box", "Teams using outside labs", "AMILI: hundreds to thousands of samples a month"),
+            ("hospital", "Hospital research cohorts", ""),
+            ("gov", "National quality programmes", "")],
+        s7_offer="Free: form and check &nbsp;·&nbsp; <b>Paid per study: analysis report after sequencing</b>",
         s8_title="We have already tested the check on 48 public studies",
         s8=[("Run numbers", "read from raw file headers"), ("Verdict rules", "fixed before counting"),
             ("A confounded design", "found in a published trial")],
-        s8_team="[Team name] · Soomi Jang — research &amp; business plan · Seungmin Lee — pitch · Sejun Park — Q&amp;A",
-        s9_title="Could this help your next study?",
+        s9_title="Could this help<br>your next study?",
         s9_concl="Record and check run allocation before sequencing.",
         s9_q="Who decides run allocation in your studies, and is it recorded?",
-        s9_try="Try the pre-sequencing check with us, free of charge.", s9_contact="[contact]",
-        b1_title="What the study reported", b1_rep="Reported (Hwang et al. 2021)",
+        s9_try="Try the pre-sequencing check with us — the first study's report is free.", s9_contact="[contact]",
+        b1_title="What the trial reported, and which runs it used", b1_rep="Reported (Hwang et al. 2021)",
         b1_q="“the skincare product appears to regulate the skin microbiome composition”",
         b1_runs="Runs (ENA PRJEB44885)", b1_rl=["Week 0 → run 242", "Week 2 → runs 241, 244", "Week 4 → run 243"],
         b1_concl="We cannot tell product from run. We do not say the result is wrong.",
+        b1_cols=["", "Week 0", "Week 2", "Week 4"], b1_runrow=("Sequencing run", "run 242", "runs 241, 244", "run 243"),
+        b1_cite="Hwang et al. 2021 · PMC8494714 · runs: ENA PRJEB44885",
         b2_title="45.7% depends on the measure; week 0 stands apart in all", b2_h=["Time point (= run)", "Person"],
         b2_r=["Bray–Curtis", "CLR", "Bray–Curtis, six week-0-only genera removed"],
         b2_tag="PERMANOVA R² · permutations within subject (9,999)",
         b3_title="Sources for Singapore",
-        b3=["GLOW: over 6,000 participants via IMH, TTSH, NHG Polyclinics — A*STAR GIS press release, 10 Oct 2025",
-            "Asian Skin Microbiome Programme: thousands of healthy Singaporeans — A*STAR, 9 Feb 2022",
-            "AMILI: external sequencing partners; hundreds to thousands of samples a month — AWS blog, 30 Jan 2023",
-            "Clinical laboratories: EQA results reviewed by the CGO; research-only labs need no licence — MOH FAQ, 13 Jan 2026"],
+        b3_h=["Subject", "What we checked", "Source"],
+        b3=[("GLOW", "over 6,000 participants via IMH, TTSH, NHG Polyclinics", "A*STAR GIS press release", "10 Oct 2025"),
+            ("Asian Skin Microbiome Programme", "samples from thousands of healthy Singaporeans", "A*STAR", "9 Feb 2022"),
+            ("AMILI", "hundreds to thousands of samples a month; sequencing by external partners", "AWS blog", "30 Jan 2023"),
+            ("Clinical laboratories", "EQA results reviewed by the clinical governance officer; research-only labs need no licence", "MOH FAQ", "13 Jan 2026")],
         a_strip="Backup · Project",
         a0_title="Public data showed the gap sits before sequencing",
         a0=[("Data", "48 public skin studies · 1 skincare trial (25 people × 3 time points = 75 samples)"),
             ("Finding", "Week 0: all 25 on run 242 · Week 4: all 25 on run 243 · 23 of 48: no run information left"),
-            ("Gap", "No programme we found checks run allocation before sequencing"),
+            ("Gap", "We found no check of the actual run allocation before sequencing"),
             ("Our check", "Allocation table · run record form · test dataset")],
         a0_lim="Limit: small numbers, public data only.",
         a1_title="Guidelines ask to report batches, not to check before",
-        a1=["<b>STORMS item 4.13</b> — report the steps taken so batch effects do not overlap with exposures or outcomes",
-            "<b>STREAMS item 6.6</b> — report anticipated or potential batch effects",
-            "<b>Batch correction</b> — not as effective when batch effects are confounded with biology (Gibbons 2018; Foxx 2025)",
-            "<b>Quality assessment</b> — reference reagents and external quality assessment check accuracy on known samples"],
+        a1=[("STORMS 4.13", "report the steps taken so batch effects do not overlap with exposures or outcomes"),
+            ("STREAMS 6.6", "report anticipated or potential batch effects"),
+            ("Batch correction", "not as effective when batch effects are confounded with biology — Gibbons 2018 · Foxx 2025"),
+            ("Quality assessment", "reference reagents and EQA check accuracy on known samples"),
+            ("Randomisation tools", "OSAT (since 2012) · Omixer (since 2020) design a balanced sample layout — checking the allocation a lab actually makes is not described")],
         a1_lim="Limit: not found in our search — not proof that none exists.",
         a2_title="45.7% is time and run together, not run alone",
         a2_h=["Measure", "Time point (and run)", "Person"],
         a2_r=[("Bray–Curtis", "45.7%", "39.8%"), ("CLR (Aitchison)", "25.7%", "35.2%"),
-              ("Bray–Curtis, without six genera common only at week 0", "12.8%", "64.1%")],
-        a2_tag="PERMANOVA R² · 9,999 permutations within person",
+              ("Bray–Curtis, without six genera common only at week 0", "12.8%", "64.1%"),
+              ("Bray–Curtis, week 0 vs week 4 only (50 samples)", "49.8%", "38.7%")],
+        a2_tag="PERMANOVA R² · 9,999 permutations — time point shuffled within person, person within time point",
+        a2_extra="Week 0 stands apart under all three measures: week 0 vs week 2 or 4, R² 0.12–0.56 · week 2 vs 4, 0.02–0.03",
         a2_lim="Limit: a size, not a cause — product, time and run cannot be split.",
         a3_title="Runs come from raw file headers, not the table",
         a3_hdr_lab="One raw header (week 0) — instrument : <b>run</b> : flow cell",
@@ -162,11 +176,12 @@ TXT = {
             "In the trial, product and run cannot be split — we do not say the published result is wrong",
             "Demand in Singapore not yet confirmed — that is why we ask"],
         p_strip="Backup · Business",
-        p_title="The form is free and the check is priced per study",
-        p=[("Run record form", "free"), ("Pre-sequencing check", "US$330–650 per study · first study with a partner free"),
-           ("Teams sequencing every month", "subscription per run")],
-        p_note="Hypothesis — to be set with our first partners · ECB reference rate, 17 Dec 2026: US$1 ≈ ₩1,345",
-        p_lim="Assumption: per-study fees alone would need about 320 studies a year for a two-person team — subscriptions and public contracts carry the business.",
+        p_title="The form and the check are free; the report after sequencing is paid",
+        p=[("Run record form", "free"), ("Pre-sequencing check", "free — anyone can run it"),
+           ("Analysis report after sequencing", "per study · contamination and batch check, actual runs vs plan, statistics, write-up · price set with first partners · first study free")],
+        p_note="Signal: one Korean testing company valued post-sequencing checks, statistics and write-up at ₩1–2 million per study (≈ US$740–1,490 · ECB 17 Dec 2026) — one hypothetical answer",
+        p_lim="Hypothesis — no paying customer yet. AI can already run the check (one test), and free tools (OSAT, Omixer) design layouts — so we charge for neither.",
+        p_calc="Rough sum: two people ≈ ₩211 million a year → about 140 reports at ₩1.5 million — public contracts carry the business next (assumptions)",
         f_title="The run record form has one row per sample",
         f_h=["Sample", "Time point", "Instrument", "Run", "Flow cell", "Sequencing date", "Same-run controls"],
         f_r=[("ERR5924097", "week 0", "M04177", "242", "000000000-CW4R9", "—", "none in public data"),
@@ -177,73 +192,85 @@ TXT = {
     ),
     "ko": dict(
         strip=["문제", "해결", "사업", "요청"], backup="예비", badge="한국어 이해용 · 발표는 영어 덱으로",
-        c_title="시퀀싱 전 점검이 마이크로바이옴 연구를 지킨다",
+        c_title="<em>시퀀싱 전 점검</em>이 마이크로바이옴 연구를 지킨다",
         c_lines=["실수: 비교할 집단들이 서로 다른 시퀀싱 런에 들어간다",
                  "해결: 시퀀싱 전 점검(pre-sequencing check)"],
         c_ask="요청: 여러분의 다음 연구에 도움이 될까요?",
-        c_team="[팀 이름] · 장수미 — 조사와 사업계획 · 이승민 — 발표 · 박세준 — 질의응답 · [학교], 한국",
-        s2_title="큰 연구에서는 비교할 집단들이 서로 다른 런에 들어갈&nbsp;수&nbsp;있다",
-        s2=[("6,000명+", "참가자 · GLOW (IMH · TTSH · NHG 폴리클리닉)"), ("수천 명", "아시아 피부 마이크로바이옴 프로그램"),
-            ("15,000건+", "기록 · 한국 국가 사업 다음 단계")],
-        s2_gap="여러 시퀀싱 런", s2_tag="A*STAR · 질병청",
+        c_ed=("마이크로바이옴 연구", "[팀 이름] · 동의대학교"),
+        people=[("장수미", "조사·사업계획"), ("이승민", "발표"), ("박세준", "질의응답")],
+        alt_hero="피부 미생물을 그린 삽화", alt_hand="배정표를 점검하는 손을 그린 삽화",
+        s2_title="큰 연구에서는 비교할 집단들이 <em>서로 다른 런</em>에 들어갈&nbsp;수&nbsp;있다",
+        s2=[("싱가포르 GLOW", "6,000", "명 이상", "IMH · TTSH · NHG 폴리클리닉"),
+            ("아시아 피부 마이크로바이옴 프로그램", "수천", "명", "건강한 싱가포르인"),
+            ("한국 국가 마이크로바이옴 사업", "15,000", "건 이상", "다음 단계 목표")],
+        s2_gap="→ 여러 시퀀싱 런", s2_tag="A*STAR GIS (2025) · A*STAR (2022) · 질병관리청 (2026)",
         s3_title="제품 효과와 런 효과를 가를 수 없다", s3_before="사용 전 (0주)", s3_after="사용 후 (4주)",
         s3_n="시료 25", s3_conf="교란",
-        s3_cap='시점과 런이 함께 시료 사이 차이의 <b class="num2">45.7%</b>를 설명',
-        s3_tag="공개 스킨케어 시험 · ENA PRJEB44885",
-        s4_title="시퀀싱 전에 런 배정을 점검하는 곳은 찾지 못했다",
-        s4=[("배치 보정", "시퀀싱 뒤", "✗ 교란이면 안 됨"),
-            ("외부정도관리", "임상 검사실", "✓ 정확도"),
-            ("보고 지침", "STORMS · STREAMS", "끝난 뒤 보고"),
-            ("어떤 시료가 어떤 런에 — 시퀀싱 전", "", "점검을 찾지&nbsp;못함")],
+        s3_take="0 · 2 · 4주 시료 75개 전체에서 시점과 런이 함께 설명한 차이",
+        s3_tag="PERMANOVA R², Bray–Curtis · 공개 스킨케어 시험 · ENA PRJEB44885",
+        s4_title="무작위 배정 도구는 있지만, 실제 런 배정을 점검하는 곳은 찾지&nbsp;못했다",
+        s4_h=["기존 방법", "하는 일"],
+        s4=[("배치 보정", "시퀀싱 뒤 — 교란이면 못 가름"),
+            ("외부정도관리", "정확도만"),
+            ("보고 지침", "STORMS · STREAMS — 끝난 뒤 보고"),
+            ("무작위 배정 도구", "OSAT · Omixer — 배치를 새로 짬")],
+        s4_gap="어떤 시료가 어떤 런에 갔는지 점검", s4_gap_p="실제 배정을 시퀀싱 전에 — 저희가 찾은 범위에서는 없음",
         s5_title="배정표가 시퀀싱 전에 판정을 낸다", weeks=["0주", "2주", "4주"],
-        chips=["✓ 한 런", "✓ 균형", "△ 부분 교란", "✗ 교란", "? 확인 불가"], s5_cap="▲ 3장에서 본 시험",
-        s5_unit="숫자 = 런마다 들어간 시료 수",
+        chips=["✓ 한 런", "✓ 균형", "△ 부분 교란", "✗ 교란", "? 확인 불가"], s5_cap="판정 · 3장의 시험",
+        s5_verdict="교란", s5_why="각 런에 한 시점의 시료만 들어갔다.",
+        s5_unit="ENA PRJEB44885 · 숫자 = 런마다 들어간 시료 수",
         s6_title="공개 연구 48건 중 23건에는 필요한 런 정보가 남아&nbsp;있지&nbsp;않았다", s6_leg="? 확인 불가 — 런 정보가 사라짐 (23)",
+        s6_of="건 / 48", s6_p="런 정보가 남아 있지 않아 확인&nbsp;불가",
         s6_line="점검할 수 있었던 제품 시험 4건: 교란 1 · 부분 교란 1",
         s6_next="→ 그래서 런을 기록한다: 런 기록 양식",
         s7_title="바깥 시퀀싱 업체를 쓰는 팀에 가장 필요하다",
-        s7=[("①", "바깥 시퀀싱 업체", "한 달 수백–수천 시료 (AMILI)"),
-            ("②", "병원 연구 코호트", ""),
-            ("③", "국가 정도관리 사업", "")],
-        s7_offer="양식 무료 · 점검 연구 한 건 US$330–650 · 첫 연구 무료",
+        s7=[("box", "바깥 업체에 맡기는 팀", "AMILI: 한 달 수백–수천 시료"),
+            ("hospital", "병원 연구 코호트", ""),
+            ("gov", "국가 정도관리 사업", "")],
+        s7_offer="무료: 양식 · 점검 &nbsp;·&nbsp; <b>연구 단위 유료: 시퀀싱 뒤 분석 보고</b>",
         s8_title="우리는 이미 공개 연구 48건으로 점검을 시험해 봤다",
         s8=[("런 번호", "원자료 파일 헤더에서 읽음"), ("판정 규칙", "세어 보기 전에 고정"),
             ("교란된 설계", "발표된 시험에서 찾음")],
-        s8_team="[팀 이름] · 장수미 — 조사와 사업계획 · 이승민 — 발표 · 박세준 — 질의응답",
-        s9_title="여러분의 다음 연구에 도움이 될까요?",
+        s9_title="여러분의 다음 연구에<br>도움이 될까요?",
         s9_concl="시퀀싱 전에 런 배정을 기록하고 점검하세요.",
         s9_q="여러분의 연구에서는 누가 런 배정을 정하고, 그 배정을 기록하나요?",
-        s9_try="시퀀싱 전 점검을 저희와 무료로 함께 해 보세요.", s9_contact="[연락처]",
-        b1_title="원 논문이 보고한 것", b1_rep="보고 (Hwang 외 2021)",
+        s9_try="시퀀싱 전 점검을 저희와 함께 해 보세요 — 첫 연구의 분석 보고는 무료입니다.", s9_contact="[연락처]",
+        b1_title="시험이 보고한 변화와 실제 런 배정", b1_rep="보고 (Hwang 외 2021)",
         b1_q="“스킨케어 제품이 피부 마이크로바이옴 구성을 조절하는 것으로 보인다” (원문 번역)",
         b1_runs="런 (ENA PRJEB44885)", b1_rl=["0주 → run 242", "2주 → run 241, 244", "4주 → run 243"],
         b1_concl="제품과 런을 가를 수 없다. 결과가 틀렸다고 말하지는 않는다.",
+        b1_cols=["구분", "0주", "2주", "4주"], b1_runrow=("시퀀싱 런", "run 242", "run 241, 244", "run 243"),
+        b1_cite="Hwang 외 2021 · PMC8494714 · 런: ENA PRJEB44885",
         b2_title="45.7%는 척도에 따라 달라진다 — 어느 쪽이든 0주는 따로 떨어진다", b2_h=["시점(= 런)", "사람"],
         b2_r=["Bray–Curtis", "CLR", "Bray–Curtis, 0주 전용 6속 뺌"],
         b2_tag="PERMANOVA R² · 사람 안에서 섞기 9,999번",
         b3_title="싱가포르 근거",
-        b3=["GLOW: IMH · TTSH · NHG 폴리클리닉을 통해 6,000명 이상 — A*STAR GIS 보도자료, 2025-10-10",
-            "아시아 피부 마이크로바이옴 프로그램: 건강한 싱가포르인 수천 명 — A*STAR, 2022-02-09",
-            "AMILI: 외부 시퀀싱 파트너 · 한 달 수백–수천 시료 — AWS 블로그, 2023-01-30",
-            "임상 검사실: 외부정도관리 결과를 책임자가 검토 · 연구 전용 검사실은 면허 불요 — 보건부 FAQ, 2026-01-13"],
+        b3_h=["대상", "확인한 내용", "출처"],
+        b3=[("GLOW", "IMH · TTSH · NHG 폴리클리닉을 통해 6,000명 이상 모집", "A*STAR GIS 보도자료", "2025-10-10"),
+            ("아시아 피부 마이크로바이옴 프로그램", "건강한 싱가포르인 수천 명의 시료 수집", "A*STAR", "2022-02-09"),
+            ("AMILI", "한 달 수백–수천 시료 · 시퀀싱은 외부 파트너", "AWS 블로그", "2023-01-30"),
+            ("임상 검사실", "외부정도관리 결과를 임상 책임자가 검토 · 연구 전용 검사실은 면허 불요", "보건부 FAQ", "2026-01-13")],
         a_strip="예비 · 프로젝트",
         a0_title="공개 자료가 보여 준 빈칸은 시퀀싱 전에 있다",
         a0=[("자료", "공개 피부 연구 48건 · 스킨케어 시험 1건(25명 × 3시점 = 시료 75)"),
             ("발견", "0주 25개 모두 run 242 · 4주 25개 모두 run 243 · 48건 중 23건은 런 정보가 남아 있지 않음"),
-            ("빈칸", "시퀀싱 전에 런 배정을 점검하는 프로그램은 찾지 못함"),
+            ("빈칸", "실제 런 배정을 시퀀싱 전에 점검하는 곳은 찾지 못함"),
             ("우리 점검", "배정표 · 런 기록 양식 · 시험용 가상 데이터")],
         a0_lim="한계: 숫자가 작고 공개 자료만 썼다.",
         a1_title="지침은 배치를 보고하라고만 하고, 미리 점검하라고는 하지 않는다",
-        a1=["<b>STORMS 4.13</b> — 배치 효과가 노출 · 결과와 겹치지 않게 한 조치를 보고",
-            "<b>STREAMS 6.6</b> — 예상되는 배치 효과를 보고",
-            "<b>배치 보정</b> — 배치가 생물학적 신호와 교란되면 잘 듣지 않음(Gibbons 2018 · Foxx 2025)",
-            "<b>정도관리</b> — 표준물질 · 외부정도관리는 알려진 시료로 정확도를 봄"],
+        a1=[("STORMS 4.13", "배치 효과가 노출 · 결과와 겹치지 않게 한 조치를 보고"),
+            ("STREAMS 6.6", "예상되는 배치 효과를 보고"),
+            ("배치 보정", "배치가 생물학적 신호와 교란되면 잘 듣지 않음 — Gibbons 2018 · Foxx 2025"),
+            ("정도관리", "표준물질 · 외부정도관리는 알려진 시료로 정확도를 봄"),
+            ("무작위 배정 도구", "OSAT(2012~) · Omixer(2020~)는 시료 배치를 고르게 짜 줌 — 실험실이 실제로 정한 배정을 점검한다는 설명은 없음")],
         a1_lim="한계: 우리가 찾은 범위에서 못 찾음 — 없다는 증명은 아님.",
         a2_title="45.7%는 런만이 아니라 시점과 런을 합친 값이다",
         a2_h=["척도", "시점(과 런)", "사람"],
         a2_r=[("Bray–Curtis", "45.7%", "39.8%"), ("CLR (Aitchison)", "25.7%", "35.2%"),
-              ("Bray–Curtis, 0주에만 많은 6속을 뺌", "12.8%", "64.1%")],
-        a2_tag="PERMANOVA R² · 사람 안에서 섞기 9,999번",
+              ("Bray–Curtis, 0주에만 많은 6속을 뺌", "12.8%", "64.1%"),
+              ("Bray–Curtis, 0주와 4주만 (시료 50)", "49.8%", "38.7%")],
+        a2_tag="PERMANOVA R² · 9,999번 섞음 — 시점은 사람 안에서, 사람은 시점 안에서",
+        a2_extra="0주는 세 척도 모두에서 따로 떨어진다: 0주↔2 · 4주 R² 0.12–0.56 · 2주↔4주 0.02–0.03",
         a2_lim="한계: 크기일 뿐 원인이 아니다 — 제품 · 시점 · 런을 가를 수 없다.",
         a3_title="런은 표가 아니라 원자료 헤더에서 읽었다",
         a3_hdr_lab="원자료 헤더 한 줄(0주) — 장비 : <b>런</b> : 플로셀",
@@ -264,11 +291,12 @@ TXT = {
             "그 시험에서 제품과 런을 가를 수 없다는 것까지만 — 발표된 결과가 틀렸다고 말하지 않는다",
             "싱가포르 수요는 아직 확인 전 — 그래서 여쭙는다"],
         p_strip="예비 · 사업",
-        p_title="양식은 무료, 점검은 연구 한 건 단위로 받는다",
-        p=[("런 기록 양식", "무료"), ("시퀀싱 전 점검", "연구 한 건 US$330–650 · 파트너와의 첫 연구 무료"),
-           ("매달 시퀀싱하는 팀", "런 단위 정기 이용")],
-        p_note="가설 — 첫 파트너와 함께 정함 · 유럽중앙은행 기준 환율 2026-12-17: 1달러 ≈ 1,345원",
-        p_lim="가정: 한 건 값만으로는 2명 팀에 해마다 약 320건이 필요하다 — 사업의 뼈대는 정기 이용과 공공 계약.",
+        p_title="양식과 점검은 무료, 시퀀싱 뒤 보고는 유료",
+        p=[("런 기록 양식", "무료"), ("시퀀싱 전 점검", "무료 — 누구나 쓸 수 있게"),
+           ("시퀀싱 뒤 분석 보고", "연구 한 건 단위 · 오염 · 배치 점검 · 실제 런과 계획 대조 · 통계 · 정리 · 값은 첫 파트너와 · 첫 연구 무료")],
+        p_note="신호: 한국 시험기관 한 곳은 시퀀싱 뒤 점검 · 통계 · 효능 정리에 연구 한 건 100만–200만 원(≈ US$740–1,490 · 유럽중앙은행 2026-12-17)을 쓸 만하다고 답함 — 가정형 · 한 곳",
+        p_lim="가설 — 아직 돈을 낸 고객 없음. 점검은 AI 도 해냈고(시험 하나), 배치는 무료 도구(OSAT · Omixer)가 짜 준다 — 그래서 둘 다 돈을 받지 않는다.",
+        p_calc="대략 셈: 2명 ≈ 연 2.1억 원 → 보고 한 건 150만 원이면 연 약 140건 — 그다음 뼈대는 공공 계약(가정)",
         f_title="런 기록 양식은 시료마다 한 줄을 적는다",
         f_h=["시료", "시점", "장비", "런", "플로셀", "시퀀싱 날짜", "같은 런 대조"],
         f_r=[("ERR5924097", "0주", "M04177", "242", "000000000-CW4R9", "—", "공개 자료에 없음"),
@@ -281,224 +309,179 @@ TXT = {
 T = TXT[LANG]
 
 
-def strip(k):
-    cur = T["strip"][k]
-    return '<div class="strip">' + " · ".join(
-        f'<span class="{"on" if x == cur else ""}">{x}</span>' for x in T["strip"]) + "</div>"
+ASSET = HERE / "덱_자료"
 
 
-def dots(x0, y, pattern, r=7, step=18):
-    return "".join(f'<circle cx="{x0 + i * step}" cy="{y}" r="{r}" fill="{INK if f else "#fff"}" stroke="{INK}" stroke-width="2"/>'
-                   for i, f in enumerate(pattern))
+def head(k, n):
+    nav = "".join(f'<span class="{"on" if j == k else ""}">{x}</span>' for j, x in enumerate(T["strip"]))
+    return f'<header><nav>{nav}</nav><b>{n:02d} <small>/ 09</small></b></header>'
 
 
-def arrow(x1, x2, y):
-    return (f'<line x1="{x1}" y1="{y}" x2="{x2 - 12}" y2="{y}" stroke="{LINE}" stroke-width="3"/>'
-            f'<path d="M{x2 - 14},{y - 9} L{x2},{y} L{x2 - 14},{y + 9} Z" fill="{LINE}"/>')
+def people():
+    return '<div class="people">' + "".join(f"<span><b>{a}</b> {b}</span>" for a, b in T["people"]) + "</div>"
 
 
-def s2_fig():
-    out = ['<div class="tiles nums">']
-    for big, small in T["s2"]:
-        out.append(f'<div class="tile" style="width:265px;height:230px;padding:22px 18px"><div class="big">{big}</div><div class="ts">{small}</div></div>')
-    out.append('<div class="arr">→</div>')
-    out.append(f'<div class="tile hotbox" style="width:200px;height:230px;justify-content:center;padding:22px 18px"><div class="tt" style="font-size:30px">{T["s2_gap"]}</div></div>')
-    return "".join(out) + "</div>"
+def samples(filled):
+    return f'<div class="samples{"" if filled else " open"}" aria-hidden="true">' + "<i></i>" * 25 + "</div>"
 
 
-S3_SVG = f'''<svg viewBox="0 0 1152 300" class="fig" role="img" aria-label="{T['s3_before']}: run 242 (25). {T['s3_after']}: run 243 (25).">
-<text x="0" y="78" class="lab">{T['s3_before']}</text><text x="0" y="110" class="tag">{T['s3_n']}</text>{dots(250, 80, [1] * 25)}{arrow(700, 820, 80)}
-<rect x="840" y="45" width="200" height="70" rx="10" fill="#fff" stroke="{INK}" stroke-width="2"/><text x="940" y="91" class="box" text-anchor="middle">run 242</text>
-<text x="940" y="172" text-anchor="middle" class="neq">≠</text><text x="990" y="166" class="conf">{T['s3_conf']}</text>
-<text x="0" y="228" class="lab">{T['s3_after']}</text><text x="0" y="260" class="tag">{T['s3_n']}</text>{dots(250, 230, [0] * 25)}{arrow(700, 820, 230)}
-<rect x="840" y="195" width="200" height="70" rx="10" fill="#fff" stroke="{INK}" stroke-width="2"/><text x="940" y="241" class="box" text-anchor="middle">run 243</text>
-</svg>'''
+def metric(lab, big, unit, desc):
+    w = "" if big[:1].isdigit() else ' class="w"'
+    return f'<div><p>{lab}</p><strong{w}>{big}<small>{unit}</small></strong><p>{desc}</p></div>'
 
 
-def tiles(items, w, h, fs):
-    out = ['<div class="tiles">']
-    for it in items:
-        cls = "tile dash" if it.get("gap") else "tile"
-        out.append(f'<div class="{cls}" style="width:{w}px;height:{h}px;font-size:{fs}px">'
-                   f'<div class="tt">{it["t"]}</div><div class="ts">{it.get("s", "")}</div>'
-                   f'<div class="tr">{it.get("r", "")}</div></div>')
-    return "".join(out) + "</div>"
-
-
-S4 = tiles([{"t": t, "s": s, "r": r} for t, s, r in T["s4"][:3]]
-           + [{"t": T["s4"][3][0], "s": "", "r": T["s4"][3][2], "gap": True}], 250, 280, 25)
-
-
-def grid():
+def matrix():
     runs = ["run 241", "run 242", "run 243", "run 244"]
-    w0, w2, w4 = T["weeks"]
-    cells = {(w0, 1): 25, (w2, 0): 22, (w2, 3): 3, (w4, 2): 25}
-    out = [f'<svg viewBox="0 0 640 260" class="grid" role="img" aria-label="{w0}: run 242 (25) · {w2}: run 241 (22), run 244 (3) · {w4}: run 243 (25)">']
-    for j, r in enumerate(runs):
-        out.append(f'<text x="{190 + j * 115}" y="28" class="gh" text-anchor="middle">{r}</text>')
-    for i, w in enumerate(T["weeks"]):
-        y = 50 + i * 70
-        out.append(f'<text x="0" y="{y + 38}" class="gh2">{w}</text>')
-        for j in range(4):
-            x = 190 + j * 115
-            out.append(f'<rect x="{x - 50}" y="{y}" width="100" height="60" fill="none" stroke="#D1D5DB"/>')
-            if (w, j) in cells:
-                out.append(f'<rect x="{x - 28}" y="{y + 7}" width="56" height="46" rx="6" fill="{INK}"/>'
-                           f'<text x="{x}" y="{y + 38}" class="gn" text-anchor="middle">{cells[(w, j)]}</text>')
-    return "".join(out) + "</svg>"
+    cells = {(0, 1): 25, (1, 0): 22, (1, 3): 3, (2, 2): 25}
+    w = T["weeks"]
+    out = [f'<table class="matrix" aria-label="{w[0]}: run 242 (25) · {w[1]}: run 241 (22), run 244 (3) · {w[2]}: run 243 (25)">'
+           '<thead><tr><th></th>' + "".join(f"<th>{r}</th>" for r in runs) + "</tr></thead><tbody>"]
+    for i, wk in enumerate(w):
+        out.append(f"<tr><th>{wk}</th>" + "".join(f"<td>{cells.get((i, j), '')}</td>" for j in range(4)) + "</tr>")
+    return "".join(out) + "</tbody></table>"
 
 
-c = T["chips"]
-CHIPS = (f'<div class="chips"><div class="chip">{c[0]}</div><div class="chip">{c[1]}</div><div class="chip">{c[2]}</div>'
-         f'<div class="chipcol"><div class="chip hot">{c[3]}</div><div class="cap">{T["s5_cap"]}</div></div>'
-         f'<div class="chip">{c[4]}</div></div>')
+def verdicts():
+    return '<div class="verdicts">' + "".join(f"<b>{c}</b>" if k == 3 else f"<span>{c}</span>" for k, c in enumerate(T["chips"])) + "</div>"
 
 
 def waffle():
-    out = [f'<svg viewBox="0 0 860 160" class="waffle" role="img" aria-label="48 · {T["s6_leg"]}">']
-    for k in range(48):
-        r, cc = divmod(k, 16)
-        x, y = cc * 54, r * 54
-        out.append(f'<rect x="{x}" y="{y}" width="44" height="44" rx="4" fill="{ACCENT}"></rect>' if k < 23 else
-                   f'<rect x="{x + 1}" y="{y + 1}" width="42" height="42" rx="4" fill="#fff" stroke="{LINE}" stroke-width="2"></rect>')
-    return "".join(out) + "</svg>"
+    return f'<div class="waffle" role="img" aria-label="48 · {T["s6_leg"]}">' + '<i class="miss"></i>' * 23 + "<i></i>" * 25 + "</div>"
 
 
-def s7_fig():
-    out = ['<div class="tiles">']
-    for k, (num, t, s) in enumerate(T["s7"]):
-        out.append(f'<div class="tile{" key" if k == 0 else ""}" style="width:340px;height:270px;font-size:26px">'
-                   f'<div class="num">{num}</div><div class="tt">{t}</div><div class="ts">{s}</div></div>')
-    return "".join(out) + "</div>"
-
-
-def s8_fig():
-    out = ['<div class="tiles">']
-    for k, (a, b) in enumerate(T["s8"]):
-        out.append(f'<div class="tile{" key" if k == 0 else ""}" style="width:340px;height:230px;font-size:30px">'
-                   f'<div class="tt">{a}</div><div class="ts" style="font-size:24px">{b}</div></div>')
-    return "".join(out) + "</div>"
+def th_rows(rows):
+    return "".join(f"<tr><th>{a}</th><td>{b}</td></tr>" for a, b in rows)
 
 
 BADGE = f'<p class="badge">{T["badge"]}</p>' if T["badge"] else ""
+METRICS = "".join(metric(*m) for m in T["s2"])
+USES = "".join(f'<div><div class="art {c}" aria-hidden="true"></div><h2>{t}</h2><p>{x}</p></div>' for c, t, x in T["s7"])
+STEPS = "".join(f"<div><h2>{a}</h2><p>{b}</p></div>" for a, b in T["s8"])
 SLIDES = [
-    f'''<section class="slide cover">{BADGE}
-<h1 class="hot">{T['c_title']}</h1>
-<p class="l1">{T['c_lines'][0]}</p>
-<p class="l1">{T['c_lines'][1]}</p>
-<p class="l1 b">{T['c_ask']}</p>
-<p class="team">{T['c_team']}</p></section>''',
-    f'''<section class="slide">{strip(0)}
-<h1>{T['s2_title']}</h1>{s2_fig()}
-<p class="tagline" style="margin-top:22px">{T['s2_tag']}</p></section>''',
-    f'''<section class="slide">{strip(0)}
-<h1>{T['s3_title']}</h1>{S3_SVG}
-<p class="cap2">{T['s3_cap']}</p>
-<p class="tagline">{T['s3_tag']}</p></section>''',
-    f'''<section class="slide">{strip(0)}
-<h1>{T['s4_title']}</h1>{S4}</section>''',
-    f'''<section class="slide">{strip(1)}
+    f'''<section class="slide cover">
+<div class="hero art" role="img" aria-label="{T['alt_hero']}"></div>
+<div class="edition">{T['c_ed'][0]} <span>{T['c_ed'][1]}</span></div>
+<h1>{T['c_title']}</h1>
+<p class="lead">{T['c_lines'][0]}<br>{T['c_lines'][1]}</p>
+<p class="invite">{T['c_ask']}</p>
+{people()}{BADGE}</section>''',
+    f'''<section class="slide scale">{head(0, 2)}
+<h1>{T['s2_title']}</h1>
+<div class="metrics">{METRICS}</div>
+<p class="runs">{T['s2_gap']}</p>
+<footer>{T['s2_tag']}</footer></section>''',
+    f'''<section class="slide compare">{head(0, 3)}
+<h1>{T['s3_title']}</h1>
+<div class="pair" role="img" aria-label="{T['s3_before']}: run 242 (25) · {T['s3_after']}: run 243 (25)">
+<div class="group">{samples(True)}<div><p>{T['s3_before']}</p><strong>run 242</strong><p>{T['s3_n']}</p></div></div>
+<em>≠<span>{T['s3_conf']}</span></em>
+<div class="group">{samples(False)}<div><p>{T['s3_after']}</p><strong>run 243</strong><p>{T['s3_n']}</p></div></div>
+</div>
+<div class="take"><strong>45.7%</strong><p>{T['s3_take']}</p></div>
+<footer>{T['s3_tag']}</footer></section>''',
+    f'''<section class="slide gap">{head(0, 4)}
+<h1>{T['s4_title']}</h1>
+<div class="split"><table><thead><tr><th>{T['s4_h'][0]}</th><th>{T['s4_h'][1]}</th></tr></thead><tbody>{th_rows(T['s4'])}</tbody></table>
+<div class="gaptext"><h2>{T['s4_gap']}</h2><p>{T['s4_gap_p']}</p></div></div></section>''',
+    f'''<section class="slide allocation">{head(1, 5)}
 <h1>{T['s5_title']}</h1>
-<div class="s7">{grid()}<p class="gunit">{T['s5_unit']}</p><div class="down">▼</div>{CHIPS}</div></section>''',
-    f'''<section class="slide">{strip(1)}
+<div class="result">{matrix()}
+<div><p class="case">{T['s5_cap']}</p><h2><span>✗</span> {T['s5_verdict']}</h2><p>{T['s5_why']}</p></div></div>
+{verdicts()}
+<footer>{T['s5_unit']}</footer></section>''',
+    f'''<section class="slide audit">{head(1, 6)}
 <h1>{T['s6_title']}</h1>
-<div class="s8">{waffle()}
-<p class="legend"><span class="sw"></span>{T['s6_leg']}</p>
-<p class="l2">{T['s6_line']}</p>
-<p class="next">{T['s6_next']}</p></div></section>''',
-    f'''<section class="slide">{strip(2)}
-<h1>{T['s7_title']}</h1>{s7_fig()}
-<p class="l2" style="margin-top:30px">{T['s7_offer']}</p></section>''',
-    f'''<section class="slide">{strip(2)}
-<h1>{T['s8_title']}</h1>{s8_fig()}
-<p class="team">{T['s8_team']}</p></section>''',
-    f'''<section class="slide">{strip(3)}
+<div class="auditview">{waffle()}<div><strong>23<small>{T['s6_of']}</small></strong><p>{T['s6_p']}</p></div></div>
+<div class="below"><span>{T['s6_line']}</span><b>{T['s6_next']}</b></div></section>''',
+    f'''<section class="slide audience">{head(2, 7)}
+<h1>{T['s7_title']}</h1>
+<div class="uses">{USES}</div>
+<div class="below">{T['s7_offer']}</div></section>''',
+    f'''<section class="slide sequence">{head(2, 8)}
+<h1>{T['s8_title']}</h1>
+<div class="timeline">{STEPS}</div>
+{people()}</section>''',
+    f'''<section class="slide ask">{head(3, 9)}
+<div class="art hand" role="img" aria-label="{T['alt_hand']}"></div>
 <h1>{T['s9_title']}</h1>
-<p class="l1">{T['s9_q']}</p>
+<p>{T['s9_q']}</p>
 <p class="try">{T['s9_try']}</p>
-<p class="team">{T['s9_contact']}</p></section>''',
+<footer>{T['s9_contact']}</footer></section>''',
 ]
 
-PITCH = "--pitch" in sys.argv  # 피칭판: Ref1 · Ref2 만 (12/19 — 옛 덱 v3 자리를 고친 본문으로 바꿈)
-LITE = "--lite" in sys.argv  # 학술 예비 축소판: R0 · P · F · Ref1 · R2 · R5 · Ref2 (12/19 검토 반영 — 옛 B2 대신 R2)
+PITCH = "--pitch" in sys.argv  # 피칭판: Ref1 · Ref2 만
+LITE = "--lite" in sys.argv  # 학술 예비 축소판: R0 · P · F · Ref1 · R2 · R5 · Ref2
 
 
-def a_head(k):
-    return f'<section class="slide backup"><div class="strip"><span class="on">{T["a_strip"]}</span></div>\n<h1>{T[k + "_title"]}</h1>'
+def bk(label, title, body):
+    return f'<section class="slide backup"><header><strong>{label}</strong><b>@CODE@</b></header>\n<h1>{title}</h1>{body}</section>'
 
 
 def lim(k):
-    return f'<p class="lim">{T[k + "_lim"]}</p></section>'
+    return f'<p class="lim">{T[k + "_lim"]}</p>'
 
 
-def a0_fig():
-    out = ['<div class="tiles flow">']
-    for n, (lab, txt) in enumerate(T["a0"]):
-        if n:
-            out.append('<div class="farr">→</div>')
-        cls = "tile dash" if n == 2 else "tile"
-        out.append(f'<div class="{cls}" style="width:248px;height:250px;font-size:21px"><div class="tt">{lab}</div><div class="ts" style="font-size:20px">{txt}</div></div>')
-    return "".join(out) + "</div>"
+def kv(rows):
+    return '<table class="kv"><tbody>' + th_rows(rows) + "</tbody></table>"
 
 
-def rows(r):
-    return '<table class="tb2">' + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in x) + "</tr>" for x in r) + "</table>"
-
+R0_FLOW = '<div class="flow4">' + "".join(
+    f'<div class="{"gapc" if n == 2 else ""}"><p>{a}</p><span>{b}</span></div>' for n, (a, b) in enumerate(T["a0"])) + "</div>"
+R2_TB = ('<table class="num"><thead><tr>' + "".join(f"<th>{h}</th>" for h in T["a2_h"]) + "</tr></thead><tbody>"
+         + "".join(f"<tr><th>{a}</th><td>{('<em>' + b + '</em>') if n == 0 else b}</td><td>{c}</td></tr>"
+                   for n, (a, b, c) in enumerate(T["a2_r"])) + "</tbody></table>")
+R3_BODY = (f'<p class="hdrlab">{T["a3_hdr_lab"]}</p><p class="hdr">@ERR5924097.1 M04177:<b>242</b>:000000000-CW4R9:1:1101:10009:15073/1</p>'
+           + kv(T["a3_rows"]) + f'<p class="extra">{T["a3_extra"]}</p>')
+P_FLOW = '<div class="flow3">' + "".join(
+    f'<div class="{"paid" if n == 2 else ""}"><p>{a}</p><span>{b}</span></div>' for n, (a, b) in enumerate(T["p"])) + "</div>"
+F_TB = ('<table class="form"><thead><tr>' + "".join(f"<th>{h}</th>" for h in T["f_h"]) + "</tr></thead><tbody>"
+        + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in x) + "</tr>" for x in T["f_r"]) + "</tbody></table>")
+RUNROW = "".join((f"<th>{x}</th>" if n == 0 else f"<td>{x}</td>") for n, x in enumerate(T["b1_runrow"]))
+REF1 = (f'<blockquote>{T["b1_q"]}<cite>{T["b1_cite"]}</cite></blockquote>'
+        '<table class="num"><thead><tr>' + "".join(f"<th>{h}</th>" for h in T["b1_cols"]) + "</tr></thead><tbody>"
+        "<tr><th><i>Cutibacterium</i></th><td>10.01%</td><td>19.61%</td><td>26.41%</td></tr>"
+        "<tr><th><i>Staphylococcus</i></th><td>6.08%</td><td>19.59%</td><td>14.62%</td></tr>"
+        f'<tr class="run">{RUNROW}</tr></tbody></table><p class="concl">{T["b1_concl"]}</p>')
+REF2 = ('<table class="refs"><thead><tr>' + "".join(f"<th>{h}</th>" for h in T["b3_h"]) + "</tr></thead><tbody>"
+        + "".join(f"<tr><th>{a}</th><td>{b}</td><td>{c}<small>{d}</small></td></tr>" for a, b, c, d in T["b3"]) + "</tbody></table>")
 
 BK = {
-    "R0": a_head("a0") + a0_fig() + lim("a0"),
-    "R1": a_head("a1") + '<ul class="src">' + "".join(f"<li>{x}</li>" for x in T["a1"]) + "</ul>" + lim("a1"),
-    "R2": a_head("a2") + f'<table class="tb"><tr>' + "".join(f"<th>{h}</th>" for h in T["a2_h"]) + "</tr>"
-          + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in x) + "</tr>" for x in T["a2_r"]) + "</table>"
-          + f'<p class="tagline">{T["a2_tag"]}</p>' + lim("a2"),
-    "R3": a_head("a3") + f'<p class="hdrlab">{T["a3_hdr_lab"]}</p><p class="hdr">@ERR5924097.1 M04177:<b>242</b>:000000000-CW4R9:1:1101:10009:15073/1</p>'
-          + rows(T["a3_rows"]) + f'<p class="l2" style="font-size:22px;margin-top:16px">{T["a3_extra"]}</p>' + lim("a3"),
-    "R4": a_head("a4") + rows(T["a4_rows"]) + lim("a4"),
-    "R5": a_head("a5") + '<ul class="src">' + "".join(f"<li>{x}</li>" for x in T["a5"]) + "</ul></section>",
-    "P": f'<section class="slide backup"><div class="strip"><span class="on">{T["p_strip"]}</span></div>\n<h1>{T["p_title"]}</h1>'
-         + '<div class="tiles flow">' + '<div class="farr">→</div>'.join(
-             f'<div class="tile{" key" if n == 1 else ""}" style="width:330px;height:220px;font-size:26px"><div class="tt">{a}</div><div class="ts" style="font-size:22px">{b}</div></div>'
-             for n, (a, b) in enumerate(T["p"])) + "</div>"
-         + f'<p class="note">{T["p_note"]}</p><p class="lim">{T["p_lim"]}</p></section>',
-    "F": f'<section class="slide backup"><div class="strip"><span class="on">{T["p_strip"]}</span></div>\n<h1>{T["f_title"]}</h1>'
-         + '<table class="tb2 tbf"><tr>' + "".join(f"<th>{h}</th>" for h in T["f_h"]) + "</tr>"
-         + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in x) + "</tr>" for x in T["f_r"]) + "</table>"
-         + f'<p class="note">{T["f_note"]}</p></section>',
-    "Ref1": f'''<section class="slide backup"><div class="strip"><span class="on">{T['backup']}</span></div>
-<h1>{T['b1_title']}</h1>
-<div class="two"><div><h2>{T['b1_rep']}</h2>
-<p><i>Cutibacterium</i> 10.01% → 19.61% → 26.41%</p><p><i>Staphylococcus</i> 6.08% → 19.59% → 14.62%</p>
-<p class="q">{T['b1_q']}</p></div>
-<div><h2>{T['b1_runs']}</h2>{''.join(f'<p>{x}</p>' for x in T['b1_rl'])}</div></div>
-<p class="concl">{T['b1_concl']}</p></section>''',
-    "Ref2": f'''<section class="slide backup"><div class="strip"><span class="on">{T['backup']}</span></div>
-<h1>{T['b3_title']}</h1>
-<ul class="src">{''.join(f'<li>{x}</li>' for x in T['b3'])}</ul></section>''',
+    "R0": bk(T["a_strip"], T["a0_title"], R0_FLOW + lim("a0")),
+    "R1": bk(T["a_strip"], T["a1_title"], kv(T["a1"]) + lim("a1")),
+    "R2": bk(T["a_strip"], T["a2_title"], R2_TB + f'<p class="tag">{T["a2_tag"]}</p><p class="extra">{T["a2_extra"]}</p>' + lim("a2")),
+    "R3": bk(T["a_strip"], T["a3_title"], R3_BODY + lim("a3")),
+    "R4": bk(T["a_strip"], T["a4_title"], kv(T["a4_rows"]) + lim("a4")),
+    "R5": bk(T["a_strip"], T["a5_title"], '<ul class="list">' + "".join(f"<li>{x}</li>" for x in T["a5"]) + "</ul>"),
+    "P": bk(T["p_strip"], T["p_title"], P_FLOW + f'<p class="note">{T["p_note"]}</p><p class="calc">{T["p_calc"]}</p><p class="lim">{T["p_lim"]}</p>'),
+    "F": bk(T["p_strip"], T["f_title"], F_TB + f'<p class="note">{T["f_note"]}</p>'),
+    "Ref1": bk(T["backup"], T["b1_title"], REF1),
+    "Ref2": bk(T["backup"], T["b3_title"], REF2),
 }
 ORDER = ["Ref1", "Ref2"] if PITCH else ["R0", "P", "F", "Ref1", "R2", "R5", "Ref2"] if LITE else ["R0", "R1", "R2", "R3", "R4", "R5", "P", "F", "Ref1", "Ref2"]
-SLIDES += [BK[k].replace('<span class="on">', f'<span class="on">{k} · ', 1) for k in ORDER]
+SLIDES += [BK[k].replace("@CODE@", k) for k in ORDER]
+
 
 KO = [
     "볼 것: 제목. 제품 이름은 ‘시퀀싱 전 점검(pre-sequencing check)’ 하나 — 배정표 · 런 기록 양식 · 시험용 데이터는 그 안의 부품. 요청 미리.",
-    "볼 것: ‘여러 시퀀싱 런’ 칸 → 그래서 비교 집단이 다른 런에 갈 수 있다(제목). 숫자 단위: 참가자 · 사람 · 기록. 태아 오보는 줄일 후보(✂2).",
-    "볼 것: ≠ 와 ‘confounded’ — 이 장에서 이름을 붙인다. 0주 25 · 4주 25 모두 각각 한 런(75/75). 원 논문 결론은 예비 Ref1.",
-    "볼 것: 점선 칸. 싱가포르 CGO 구절은 줄일 후보(✂3). ‘confounded’ 하나로 씀(‘fully’ 안 씀).",
+    "볼 것: 오른쪽 아래 ‘→ 여러 시퀀싱 런’ → 그래서 비교 집단이 다른 런에 갈 수 있다(제목). 숫자 단위: 참가자 · 사람 · 기록. 태아 오보는 줄일 후보(✂2). 모집 규모 · 목표 숫자는 원문, ‘여러 런’은 규모에서 나온 추론.",
+    "볼 것: ≠ 아래 ‘confounded’ — 이 장에서 이름을 붙인다. 0주 25 · 4주 25 모두 각각 한 런(75/75). 원 논문 결론은 예비 Ref1. 그림은 0주 · 4주만, 45.7 % 는 2주를 넣은 75개 전체(0주 · 4주만이면 49.8 % — R2).",
+    "볼 것: 오른쪽 주황 글 = 어떤 시료가 어떤 런에 갔는지 점검. 마지막 줄 도구(OSAT · Omixer)는 ‘배치를 짜 주는 것’까지만 — 이미 정한 배정을 점검한다는 설명은 페이지에 없음(E180 · E181). 싱가포르 CGO 구절은 줄일 후보(✂3). ‘confounded’ 하나로 씀.",
     "볼 것: ✗ Confounded = 3장의 시험. 양식 · 시험용 데이터는 전체판에서만 말로(✂4).",
-    "볼 것: 23칸(= 5장의 ‘확인 불가’) → 그래서 런 기록 양식(마지막 줄). 1 교란 · 1 부분 교란 · ‘흔하다’고 하지 않는다.",
-    "볼 것: ① 칸 + 가격 줄(US$330–650 · 유럽중앙은행 2026-12-17 · 발표 날 다시 확인). AMILI 는 칭찬 · 사실만.",
-    "볼 것: 런 번호 칸 — ‘왜 우리’의 근거(이미 48건으로 시험해 봤다 · 칸은 6장과 다른 근거: 헤더 · 규칙 · 교란 설계). 팀 줄 역할은 23일 회의에서 ‘실제로 한 일’로 고칠 것.",
-    "볼 것: 강조된 줄 = 실제 요청(무료로 함께). 제목 질문은 대본 첫마디 · 결론 문장은 화면에 없이 말로만. 유료 약속 질문 아님.",
+    "볼 것: 23칸(= 5장의 ‘확인 불가’) → 아래 줄 오른쪽 ‘그래서 런 기록 양식’. 1 교란 · 1 부분 교란 · ‘흔하다’고 하지 않는다. 한 칸 = 연구 한 건.",
+    "볼 것: 첫 칸(바깥 시퀀싱 업체) + 아래 사업 줄 — 양식 · 점검 무료 · 시퀀싱 뒤 분석 보고만 연구 단위 유료(12/19 팀 결정 · 가격은 질의응답 카드). AMILI 는 칭찬 · 사실만 — 그 회사의 배정 방식 · 교란 여부는 추정하지 않는다.",
+    "볼 것: 런 번호 칸 — ‘왜 우리’의 근거(이미 48건으로 시험해 봤다 · 칸은 6장과 다른 근거: 헤더 · 규칙 · 교란 설계). 역할 줄을 ‘실제로 한 일’로 고칠지는 팀이 정함.",
+    "볼 것: 강조된 줄 = 실제 요청(점검을 함께 · 첫 연구 분석 보고 무료 — 12/19 가격안 결정). 제목 질문은 대본 첫마디 · 결론 문장은 화면에 없이 말로만. 유료 약속 질문 아님.",
 ]
 KO_BK = {
     "R0": "예비(학술 · 12/19 팀 결정 B안 = 학술 예비판) — ‘학생들이 무엇을 했나’에 30초로 답하는 한 장(팀원이 말한 학술 버전). 한계 한 줄 포함.",
-    "R1": "예비(학술) — ‘원래 하는 일 아니냐 · 새로운가’. STORMS 4.13 · STREAMS 6.6 은 보고만(E160 · E161) · 보정 한계(E166 · E167) · 정도관리는 정확도(E169 · E170 · E173).",
-    "R2": "예비(학술) — ‘45.7 % 는 런이냐 시점이냐’: 가를 수 없다는 것이 우리 주장 · 교란 판단은 배정(25/25 · 25/25)에서 나옴 · 45.7 % 는 크기일 뿐(E93 · E94).",
+    "R1": "예비(학술) — ‘원래 하는 일 아니냐 · 새로운가’. STORMS 4.13 · STREAMS 6.6 은 보고만(E160 · E161) · 보정 한계(E166 · E167) · 정도관리는 정확도(E169 · E170 · E173) · 배치를 짜 주는 도구는 있음(E180 OSAT · E181 Omixer — 실제 배정 점검은 설명 없음).",
+    "R2": "예비(학술) — ‘45.7 % 는 런이냐 시점이냐’: 가를 수 없다는 것이 우리 주장 · 교란 판단은 배정(25/25 · 25/25)에서 나옴 · 45.7 % 는 크기일 뿐(E93 · E94) · 49.8 % · R² 범위는 `results/1_07_효능시험_점검/런효과_PERMANOVA_261209.json`. 2주 런 241 대 244 는 Bray–Curtis R² 0.045(p 0.34) · CLR 0.072(p 0.014) — 한쪽 3개라 힘이 약함.",
     "R3": "예비(학술) — ‘처리된 표로 런을 어떻게 알았나’: 런은 원자료 헤더(code 24 · 26 · 헤더는 12/17 다시 받은 ERR5924097) · 표는 크기에만 · 표 처리는 우리가 정하지 않음.",
     "R4": "예비(학술) — ‘얼마나 흔하냐’: 빈도는 말하지 않음 · 23/48 은 볼 수조차 없음 · 판정 규칙은 세어 보기 전에 고정(E103 · E104).",
     "R5": "예비(학술) — 한계 모음. 질문 전에 먼저 말해도 된다.",
-    "P": "예비(사업) — ‘얼마냐 · 어떻게 돈을 버나’. 가격 가설(사업계획서 3-1 · 질의응답 카드) · 뼈대는 정기 이용 · 공공 계약.",
+    "P": "예비(사업) — ‘얼마냐 · 어떻게 돈을 버나’. 12/19 팀 결정: 양식 · 점검 무료 · 시퀀싱 뒤 분석 보고만 유료 · 신호는 E102(가정형 · 한 곳) · 질의응답 카드.",
     "F": "예비(사업) — ‘그 양식이 어떻게 생겼나’. 값은 07 원자료 헤더(12/17 다시 받음) · 날짜 · 대조는 공개 자료에 없음(E104 — 07 음성 대조 0).",
-    "Ref1": "예비 — 질문이 나올 때만(12/18 팀 결정: 예비 장으로 둠 · 특정 회사 시험의 결론을 짚는 장). 원문 PMC8494714(재대조 ✅).",
+    "Ref1": "예비 — 질문이 나올 때만(12/18 팀 결정: 예비 장으로 둠 · 특정 회사 시험의 결론을 짚는 장). 원문 PMC8494714(재대조 ✅). 원 논문이 틀렸다고 말하지 않는다.",
     "Ref2": "예비 — 싱가포르 숫자의 출처 질문용(`싱가포르_확인_261218.md`).",
 }
 KO += [KO_BK[k] for k in ORDER]
@@ -514,115 +497,264 @@ notes += [{"head": k + " · " + _bt(k), "html": "<p>(질문이 나올 때만 · 
 for n, k in zip(notes, KO):
     n["ko"] = k
 
-EXTRA_CSS = """
-.nums{align-items:center}.big{font-size:44px;font-weight:700;line-height:1.05;margin-bottom:14px}.nums .ts{font-size:22px;margin-top:0}
-.arr{font-size:54px;color:LINE;padding:0 4px}
-.plus{font-size:22px;color:SUB;margin:18px 0 0}
-.mk{font-size:23px;fill:INK}.hotmk{fill:ACCENT;font-weight:700}
-.src{font-size:23px;line-height:1.45;padding-left:24px;margin:0}.src li{margin-bottom:12px}
-.tb2{border-collapse:collapse;font-size:21px;width:100%}.tb2 th,.tb2 td{border-bottom:1.5px solid #D1D5DB;padding:11px 14px;text-align:left;vertical-align:top}.tb2 th{font-size:18px;color:SUB}
-.note{font-size:21px;color:SUB;margin:14px 0 0}
-.flow{align-items:stretch}
-.hotbox{border:3px solid ACCENT;color:ACCENT}.conf{font-size:26px;font-weight:700;fill:ACCENT}
-.gunit{font-size:20px;color:SUB;margin:4px 0 0}
-.try{font-size:34px;font-weight:700;color:ACCENT;margin:18px 0 0;line-height:1.3}
-.tbf{font-size:19px}.tbf td,.tbf th{padding:9px 10px}.tbf th{font-size:20px}
-.tb2 tr:last-child td{border-bottom:none}
-.next{font-size:26px;font-weight:700;margin:22px 0 0}.farr{font-size:40px;color:LINE;align-self:center}
-.lim{font-size:21px;color:SUB;margin:18px 0 0;border-top:1.5px solid #D1D5DB;padding-top:10px}
-.hdrlab{font-size:21px;color:SUB;margin:0 0 6px}.hdr{font-family:Consolas,monospace;font-size:22px;background:#F3F4F6;padding:10px 14px;border-radius:8px;margin:0 0 18px}.hdr b{color:ACCENT}
+CSS = """*{box-sizing:border-box}
+:root{--ink:#161719;--muted:#596066;--accent:#cf4117;--line:#c7c9cb;--paper:#fff;--mono:Consolas,monospace}
+html,body{margin:0;height:100%;overflow:hidden;background:#202124;color:var(--ink);font:500 26px/1.38 Deck,"Malgun Gothic","Segoe UI",sans-serif;letter-spacing:-.026em;word-break:keep-all;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html[lang=en] body{letter-spacing:-.012em}
+h1,h2,h3,p,blockquote{margin:0}b,strong{font-weight:750}em{color:var(--accent);font-style:normal}
+#stage{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;touch-action:pan-y pinch-zoom}
+#deck{position:absolute;top:50%;left:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--k,1))}
+.slide{display:none;position:absolute;inset:0;padding:38px 66px 44px;background:var(--paper);overflow:hidden}
+.slide.cur{display:block}
+header,.edition{display:flex;align-items:center;justify-content:space-between;height:40px;border-bottom:1.5px solid var(--line);padding-bottom:14px;font-size:20px;font-weight:720}
+header nav{display:flex;gap:32px;color:#777d80;font-weight:520}
+header .on{color:var(--ink);font-weight:810;position:relative}
+header .on:after{content:"";position:absolute;bottom:-14px;left:0;right:0;border-bottom:4px solid}
+header b{font-size:19px;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+header small{font-size:18px;color:var(--muted);font-weight:460}
+h1{font-size:49px;letter-spacing:-.04em;line-height:1.2;font-weight:795;margin:40px 0 0;word-spacing:.045em}
+html[lang=en] h1{font-size:46px;letter-spacing:-.025em;word-spacing:0}
+footer,.people{position:absolute;left:66px;bottom:38px;font-size:20px;letter-spacing:-.015em;color:var(--muted);font-weight:480}
+.people{display:flex;gap:34px;align-items:baseline;font-size:20px;letter-spacing:-.03em}
+.people b{font-size:22px;color:var(--ink);margin-right:6px}
+.art{background-repeat:no-repeat;background-position:center;background-size:contain}
+.hero,.hand{position:absolute;pointer-events:none}
+.hero{height:690px;mix-blend-mode:multiply;width:552px;right:34px;top:15px}
+.edition{border:0;justify-content:flex-start;gap:24px;font-size:22px;letter-spacing:-.03em}
+.edition span{font-size:20px;border-left:1px solid #aaa;color:var(--muted);font-weight:560;padding-left:24px}
+.cover h1{margin-top:72px;font-size:73px;line-height:1.12;font-weight:830;letter-spacing:-.046em;max-width:660px;position:relative}
+html[lang=en] .cover h1{font-size:62px;letter-spacing:-.035em;margin-top:60px}
+.cover .lead{font-size:27px;line-height:1.46;margin-top:35px;max-width:640px;position:relative}
+.cover .invite{font-size:27px;font-weight:740;margin-top:23px;position:relative}
+.cover .people{border-top:1.5px solid var(--line);padding-top:17px;bottom:40px;max-width:600px;flex-wrap:wrap;row-gap:4px;column-gap:26px}
+.badge{position:absolute;right:46px;bottom:40px;font-size:16px;color:var(--muted);background:#fff;border:1px solid var(--line);padding:4px 12px;letter-spacing:0}
+.scale h1{font-size:56px;line-height:1.16}
+html[lang=en] .scale h1{font-size:50px}
+.metrics{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:32px;margin-top:64px}
+.metrics>div{border-top:2px solid var(--ink);padding-top:18px}
+.metrics p:first-child{font-size:23px;font-weight:670}
+.metrics strong{display:block;font-size:80px;font-weight:760;line-height:1.12;letter-spacing:-.063em;margin:25px 0 19px}
+.metrics strong.w{font-size:62px;letter-spacing:-.045em;margin:34px 0 25px}
+.metrics small{font-size:31px;letter-spacing:-.045em;font-weight:670;margin-left:6px}
+.metrics p:last-child{font-size:25px;line-height:1.35}
+.scale .runs{position:absolute;right:66px;bottom:32px;font-size:30px;font-weight:780;letter-spacing:-.03em}
+html[lang=en] .metrics small{display:block;margin:6px 0 0;font-size:27px;letter-spacing:-.02em}
+html[lang=en] .metrics strong{margin-bottom:14px}
+.pair{display:grid;grid-template-columns:1fr 170px 1fr;align-items:center;margin:66px 0 62px}
+.group{display:flex;align-items:center;gap:35px;justify-content:center}
+.samples{display:grid;grid-template-columns:repeat(5,23px);gap:10px}
+.samples i{height:23px;border-radius:50%;background:var(--ink)}
+.samples.open i{background:white;border:2.5px solid}
+.group strong{font-size:59px;display:block;letter-spacing:-.052em;line-height:1.14;margin:8px 0 13px}
+.group p:first-child{font-size:29px;font-weight:680}
+.group p:last-child{font-size:23px}
+.pair em{text-align:center;font-size:114px;line-height:1;font-weight:720}
+.pair em span{display:block;font-size:26px;font-weight:780;letter-spacing:0;margin-top:2px}
+.take{border-top:1.5px solid var(--line);display:flex;align-items:center;gap:43px;padding-top:26px}
+.take strong{font-size:66px;letter-spacing:-.06em}
+.take p{font-size:27px;line-height:1.44}
+table{border-collapse:collapse;border-top:2px solid;border-bottom:1.5px solid var(--ink);width:100%;text-align:left;font-variant-numeric:tabular-nums}
+th,td{padding:12px 14px;line-height:1.35}
+th{font-weight:700}
+thead th{font-size:22px;font-weight:650;border-bottom:1.5px solid var(--ink)}
+tbody tr+tr{border-top:1px solid var(--line)}
+.split,.result{display:grid;grid-template-columns:700px 1fr;align-items:center;gap:66px}
+.split{margin-top:44px}
+.split th:first-child{width:270px}
+.split tbody tr{height:74px}
+.split tbody th{font-size:24px}
+.split td{font-size:24px}
+.gaptext h2{font-size:48px;font-weight:785;line-height:1.17;letter-spacing:-.04em;color:var(--accent);margin-bottom:24px}
+html[lang=en] .gaptext h2{font-size:42px;letter-spacing:-.025em}
+.gaptext p,.result p{line-height:1.48;font-size:27px}
+.result{margin-top:51px;grid-template-columns:714px 1fr;gap:65px}
+.matrix{border-collapse:separate;border-spacing:5px;border:0;text-align:center;table-layout:fixed;margin-left:-5px;width:calc(100% + 10px)}
+.matrix th{font-size:23px;border:none;padding:9px 3px}
+.matrix th:first-child{width:96px;text-align:left}
+.matrix td{background:var(--ink);color:white;font-size:34px;height:70px;font-weight:720}
+.matrix td:empty{background:#eff0f1}
+.result .case{font-size:23px;font-weight:630}
+.result h2{font-size:58px;line-height:1.24;letter-spacing:-.04em;color:var(--accent);font-weight:790;margin:9px 0 22px}
+.result h2 span{font-size:48px;margin-right:6px}
+.verdicts{display:flex;justify-content:space-between;align-items:center;margin-top:44px;padding:19px 25px 0;border-top:1px solid var(--line);font-size:25px;font-weight:535}
+.verdicts b{font-weight:800}
+.auditview{display:flex;gap:95px;align-items:center;margin:40px 0 0}
+.waffle{display:grid;grid-template-columns:repeat(8,52px);gap:9px;margin-left:20px}
+.waffle i{height:34px;background:#e4e5e6}
+.waffle .miss{background:var(--accent)}
+.auditview strong{font-size:144px;line-height:1;font-weight:780;letter-spacing:-.055em}
+.auditview small{font-size:55px;margin-left:8px}
+.auditview p{margin-top:18px;font-size:30px;font-weight:610;max-width:380px}
+.below{border-top:1.5px solid var(--line);padding-top:24px;font-size:27px;letter-spacing:-.026em;position:absolute;left:66px;right:66px;bottom:58px;display:flex;justify-content:space-between;gap:30px}
+.audit .below b{white-space:nowrap}
+.uses{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:55px -12px 0;text-align:center}
+.uses .art{height:177px;margin:0 auto 25px;background-size:auto 100%}
+.art.box{width:158px;background-position:left}
+.art.hospital{width:188px;background-position:46.2% center}
+.art.gov{width:181px;background-position:right}
+.uses h2{font-size:31px;font-weight:745;letter-spacing:-.045em;margin-bottom:10px}
+.uses>div:first-child h2{color:var(--accent)}
+.uses p{font-size:23px;line-height:1.45}
+.audience .below{display:block;text-align:center;font-size:27px}
+.uses p{margin-bottom:6px}
+.timeline{margin-top:105px;display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.timeline h2{font-size:38px;padding-bottom:41px;position:relative;border-bottom:2px solid #909499;letter-spacing:-.045em}
+html[lang=en] .timeline h2{font-size:34px;letter-spacing:-.025em}
+.timeline h2:after{content:"";position:absolute;bottom:-13px;left:calc(50% - 12px);background:currentColor;width:24px;height:24px;border-radius:50%;box-shadow:0 0 0 7px white}
+.timeline p{margin-top:42px;font-size:27px;padding:0 14px}
+.timeline>div:first-child h2{color:var(--accent)}
+.timeline>div:first-child h2:after{width:34px;height:34px;bottom:-18px;left:calc(50% - 17px)}
+.sequence .people{width:1148px;justify-content:center;border-top:1px solid var(--line);padding-top:22px;gap:70px;bottom:44px}
+.ask h1{font-size:75px;font-weight:815;letter-spacing:-.045em;margin:90px 0 44px;line-height:1.13}
+html[lang=en] .ask h1{font-size:70px;letter-spacing:-.03em}
+.ask p{font-size:29px;line-height:1.5;margin-top:27px;max-width:660px}
+.ask .try{font-size:34px;font-weight:790;color:var(--accent);line-height:1.35}
+.hand{width:529px;height:661px;right:0;top:38px;z-index:0}
+.ask header,.ask p,.ask h1{position:relative;z-index:1}
+.backup h1{font-size:44px;margin-top:34px}
+html[lang=en] .backup h1{font-size:42px}
+.backup header strong{font-weight:720}
+.flow4,.flow3{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:48px}
+.flow3{grid-template-columns:1fr 1fr 1.4fr}
+.flow4>div,.flow3>div{border-top:2px solid var(--ink);padding-top:16px}
+.flow4 p,.flow3 p{font-size:25px;font-weight:760;margin-bottom:10px}
+.flow4 span,.flow3 span{display:block;font-size:23px;line-height:1.45}
+.flow4 .gapc,.flow3 .paid{border-top:3px solid var(--accent);color:var(--accent)}
+table.kv{margin-top:38px}
+.kv th{width:30%;font-size:24px;vertical-align:top;padding:14px 18px}
+.kv td{font-size:23px;padding:14px 18px}
+table.num{margin-top:40px}
+.num th,.num td{padding:14px 18px;font-size:28px}
+.num thead th{font-size:22px}
+.num tr>*:not(:first-child){text-align:right}
+.num em{font-weight:760}
+.run{background:#f3f3f3;font-weight:660}
+.run th{color:var(--accent)}
+table.form{margin-top:34px}
+.form th,.form td{font-size:20px;padding:11px 8px}
+.refs{margin-top:36px}
+.refs tbody th{font-size:23px;width:26%;vertical-align:top}
+.refs td{font-size:22px;letter-spacing:-.02em;vertical-align:top}
+.refs td:last-child{width:24%;font-size:21px;font-weight:650}
+.refs small{display:block;color:var(--muted);font-size:20px;font-weight:470;margin-top:4px}
+.lim{font-size:21px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:28px;font-weight:480}
+.note{font-size:21px;color:var(--muted);margin-top:26px;font-weight:480;line-height:1.45}
+.tag{font-size:20px;color:var(--muted);margin-top:14px}
+.calc{font-size:21px;margin-top:12px;font-weight:600}
+.hdrlab{font-size:21px;color:var(--muted);margin-top:30px}
+.hdr{font:22px/1.4 var(--mono);background:#f3f3f3;padding:12px 16px;margin-top:8px;letter-spacing:0}
+.hdr b{color:var(--accent)}
+.extra{font-size:23px;margin-top:20px}
+ul.list{margin:36px 0 0;padding-left:30px;font-size:25px;line-height:1.45}
+ul.list li{margin-bottom:12px}
+blockquote{font-size:25px;display:flex;align-items:baseline;gap:16px;margin:34px 0 8px;flex-wrap:wrap}
+cite{font-size:20px;color:var(--muted);font-style:normal}
+.concl{font-size:26px;font-weight:620;margin-top:26px}
+#notes{display:none;position:fixed;inset:auto 0 0;height:40vh;overflow:auto;background:white;padding:15px 4vw 30px;font-size:clamp(16px,1.4vw,23px);line-height:1.6;letter-spacing:-.02em;border-top:3px solid var(--ink)}
+#notes.on{display:block}
+#nbar{font-size:.85em;font-variant-numeric:tabular-nums;margin-bottom:8px;color:var(--muted)}#nbar b{color:var(--ink)}
+#nhead{font-size:1.12em;font-weight:760}
+#nko{font-size:.9em;color:var(--muted);margin:3px 0 9px}
+#ntext p{margin:0 0 8px}
+.over,#ntext sup{color:var(--accent)!important;font-weight:700}
+#ntext .cut{color:#81858b;text-decoration:line-through}
+#ntext .add{background:#fff0e8}
+body.full #ntext .cut{color:inherit;text-decoration:none}
+body.full #ntext .add{display:none}
+#laps{display:none;position:fixed;top:16px;right:16px;background:var(--ink);color:white;padding:20px 24px;white-space:pre;font:17px/1.6 var(--mono);max-height:90vh;overflow:auto;z-index:6}
+#help{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#17191bef;color:#fff;padding:10px 20px;font-size:15px;letter-spacing:0;max-width:95vw;width:max-content;text-align:center;pointer-events:none;opacity:0;transition:opacity .18s;z-index:7}
+#help.on{opacity:1}
+@media print{
+@page{size:1280px 720px;margin:0}
+html,body{height:auto;overflow:visible;background:white}
+#stage,#deck{position:static;display:block;overflow:visible;transform:none;width:1280px;height:auto}
+.slide{position:relative;display:block;width:1280px;height:720px;break-after:page}
+.slide:last-child{break-after:auto}
+#notes,#notes.on,#laps,#help{display:none!important}
+}
 """
-
-CSS = """
-*{box-sizing:border-box}html,body{margin:0;height:100%;word-break:keep-all;background:#E5E7EB;font-family:"Segoe UI","Helvetica Neue",Arial,"Malgun Gothic",sans-serif;color:INK}
-#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
-#deck{width:1280px;height:720px;position:relative;transform-origin:center center}
-.slide{position:absolute;inset:0;background:#fff;padding:56px 64px;display:none;flex-direction:column;box-shadow:0 2px 12px rgba(0,0,0,.15)}
-.slide.cur{display:flex}
-.strip{font-size:22px;color:LINE;letter-spacing:.02em;margin-bottom:14px}.strip .on{color:INK;font-weight:700}
-h1{font-size:44px;line-height:1.15;margin:0 0 30px;font-weight:700;letter-spacing:-.01em}
-h1.hot,.hot{color:ACCENT}
-.cover{justify-content:center}.cover h1{font-size:60px;margin-bottom:40px}
-.badge{position:absolute;bottom:40px;right:64px;font-size:18px;color:SUB;border:1.5px solid LINE;border-radius:20px;padding:4px 14px;margin:0}
-.l1{font-size:30px;margin:0 0 14px}.b{font-weight:700}.team{font-size:22px;color:SUB;margin-top:auto}
-.fig{width:100%;height:auto}.lab{font-size:28px;font-weight:600;fill:INK}.lab2{font-size:26px;fill:INK}.box{font-size:30px;font-weight:700;fill:INK}
-.neq{font-size:76px;font-weight:700;fill:ACCENT}.ph{font-size:32px;font-weight:700}.tag{font-size:22px;fill:SUB}
-.cap2{font-size:30px;margin:18px 0 6px}.num2{font-size:40px}.tagline{font-size:22px;color:SUB;margin:6px 0 0}
-.tiles{display:flex;gap:26px;align-items:stretch;margin-top:10px}
-.tile{border:1.5px solid LINE;border-radius:14px;padding:26px 22px;display:flex;flex-direction:column}
-.tile .tt{font-weight:700;line-height:1.2}.tile .ts{color:SUB;margin-top:12px;font-size:.85em}.tile .tr{margin-top:auto;font-size:.95em}
-.tile.dash{border:3px dashed ACCENT;color:ACCENT}.tile.dash .ts{color:ACCENT}
-.tile .num{font-size:44px;line-height:1;margin-bottom:22px;color:LINE}.tile.key{border:4px solid ACCENT}.tile.key .num{color:ACCENT}
-.s7{display:flex;flex-direction:column;align-items:center}.grid{width:620px;height:auto}.gh{font-size:22px;fill:SUB}.gh2{font-size:22px;font-weight:600;fill:INK}.gn{font-size:20px;fill:#fff;font-weight:700}
-.down{font-size:24px;color:LINE;margin:2px 0 10px}
-.chips{display:flex;gap:16px;align-items:flex-start}.chip{border:1.5px solid LINE;border-radius:30px;padding:10px 20px;font-size:24px;white-space:nowrap}
-.chipcol{display:flex;flex-direction:column;align-items:center}.chip.hot{border:3px solid ACCENT;color:ACCENT;font-weight:700}.cap{color:ACCENT;font-size:24px;margin-top:8px}
-.s8{display:flex;flex-direction:column}.waffle{width:860px;height:auto}.legend{font-size:26px;margin:22px 0 0;display:flex;align-items:center;gap:12px}
-.sw{display:inline-block;width:26px;height:26px;border-radius:4px;background:ACCENT}.l2{font-size:26px;margin:26px 0 0}
-.concl{font-size:34px;line-height:1.3;margin:10px 0 26px}
-.backup h1{font-size:38px}.two{display:flex;gap:60px}.two>div{flex:1}.two h2{font-size:24px;color:SUB;margin:0 0 14px}.two p{font-size:26px;margin:0 0 10px}.q{font-style:italic}
-.tb{border-collapse:collapse;font-size:26px;margin-top:6px}.tb th,.tb td{border-bottom:1.5px solid #D1D5DB;padding:14px 26px;text-align:right}.tb th:first-child,.tb td:first-child{text-align:left}.tb th{font-size:20px;color:SUB}
-#notes{position:fixed;left:0;right:0;bottom:0;height:40vh;background:#fff;border-top:3px solid INK;padding:12px 22px;overflow:auto;display:none;font-size:18px;line-height:1.5;z-index:5}
-#notes.on{display:block}#nbar{font-family:Consolas,monospace;font-size:16px;color:SUB;margin-bottom:6px}#nbar b{color:INK}.over{color:ACCENT!important;font-weight:700}
-#nko{font-size:16px;color:SUB;margin-bottom:8px}#ntext p{margin:0 0 8px}
-#ntext .cut{color:#9CA3AF;text-decoration:line-through}#ntext .add{display:inline;background:#FFF7ED}
-body.full #ntext .cut{color:INK;text-decoration:none}body.full #ntext .add{display:none}
-#ntext sup{color:ACCENT;font-size:11px;margin-right:2px}
-#laps{position:fixed;top:12px;right:12px;background:#fff;border:2px solid INK;padding:10px 14px;font-family:Consolas,monospace;font-size:14px;display:none;z-index:6;white-space:pre}
-#help{position:fixed;left:10px;bottom:8px;font-size:12px;color:LINE;z-index:4}
-@media print{@page{size:13.333in 7.5in;margin:0}html,body{background:#fff}#stage{position:static;display:block}#deck{transform:none!important;width:auto;height:auto}
-.slide{position:relative;display:flex!important;width:1280px;height:720px;page-break-after:always;box-shadow:none;zoom:.96}#notes,#laps,#help{display:none!important}}
-"""
-CSS = CSS.replace("ACCENT", ACCENT).replace("INK", INK).replace("SUB", SUB).replace("LINE", LINE)
 
 JS = r"""
-const S=[...document.querySelectorAll('.slide')],N=NOTES,deck=document.getElementById('deck');
+const S=[...document.querySelectorAll('.slide')],N=NOTES,deck=document.getElementById('deck'),$=id=>document.getElementById(id);
 let i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1))||1)-1));
-let run=false,t0=0,acc=0,slideStart=0,slideAcc=0,laps=[],numBuf='',numT=null;
+let run=false,t0=0,acc=0,slideStart=0,slideAcc=0,laps=[],numBuf='',numT=null,helpT=null;
 const fmt=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 const now=()=>performance.now()/1000;
 function total(){return acc+(run?now()-t0:0)}
 function slideT(){return slideAcc+(run?now()-slideStart:0)}
-function fit(){const k=Math.min(innerWidth/1280,(document.getElementById('notes').classList.contains('on')?innerHeight*0.6:innerHeight)/720)*0.97;
- deck.style.transform='scale('+k+')';document.getElementById('stage').style.bottom=document.getElementById('notes').classList.contains('on')?'40vh':'0'}
+function fit(){const h=innerHeight*($('notes').classList.contains('on')?.6:1);$('stage').style.height=h+'px';deck.style.setProperty('--k',Math.min(innerWidth/1280,h/720))}
 function lap(){if(run||slideAcc>0){laps.push([i,slideT()]);}}
 function go(j){if(j<0||j>=S.length||j===i)return;lap();S[i].classList.remove('cur');i=j;S[i].classList.add('cur');
- slideAcc=0;slideStart=now();location.hash=i+1;draw()}
-function draw(){const n=N[i];document.getElementById('nhead').textContent=n.head;
- document.getElementById('nko').textContent=n.ko;document.getElementById('ntext').innerHTML=n.html;tick()}
+ slideAcc=0;slideStart=now();location.hash=i+1;draw();$('help').classList.remove('on')}
+function draw(){const n=N[i];$('nhead').textContent=n.head;$('nko').textContent=n.ko;$('ntext').innerHTML=n.html;$('notes').scrollTop=0;tick()}
 function tick(){const n=N[i],st=slideT(),tt=total();
- document.getElementById('nbar').innerHTML=`장 <b>${i+1}/${S.length}</b> · ${TL}목표 <b>${n.target||'-'}초</b>(영어 짧은 판 ${n.short}단어 ÷ 분당 110) · 이 장 <b class="${n.target&&st>n.target?'over':''}">${fmt(st)}</b> · 전체 <b class="${tt>420?'over':''}">${fmt(tt)}</b> / 07:00 · ${run?'▶ 재는 중':'⏸ 멈춤(T)'} · ${document.body.classList.contains('full')?'전체판':'짧은 판'}(S)`}
-function showLaps(){const el=document.getElementById('laps');if(el.style.display==='block'){el.style.display='none';return}
+ $('nbar').innerHTML=`장 <b>${i+1}/${S.length}</b> · ${TL}목표 <b>${n.target||'-'}초</b>(영어 짧은 판 ${n.short}단어 ÷ 분당 110) · 이 장 <b class="${n.target&&st>n.target?'over':''}">${fmt(st)}</b> · 전체 <b class="${tt>420?'over':''}">${fmt(tt)}</b> / 07:00 · ${run?'▶ 재는 중':'⏸ 멈춤(T)'} · ${document.body.classList.contains('full')?'전체판':'짧은 판'}(S)`}
+function showLaps(){const el=$('laps');if(el.style.display==='block'){el.style.display='none';return}
  const rows=[...laps,[i,slideT()]].filter(r=>r[1]>0).map(([k,s])=>`${String(k+1).padStart(2)} ${fmt(s)}  목표 ${N[k].target?fmt(N[k].target):'  -  '}`);
  el.textContent='장  걸림  목표\n'+rows.join('\n')+`\n합 ${fmt(total())} / 07:00`;el.style.display='block'}
-addEventListener('keydown',e=>{const k=e.key;
+function help(ms){clearTimeout(helpT);$('help').classList.add('on');if(ms)helpT=setTimeout(()=>$('help').classList.remove('on'),ms)}
+addEventListener('keydown',e=>{if(e.altKey||e.metaKey||e.ctrlKey)return;const k=e.key;
  if(/^[0-9]$/.test(k)){numBuf+=k;clearTimeout(numT);numT=setTimeout(()=>{numBuf=''},2000);return}
  if(k==='Enter'&&numBuf){go(Math.min(S.length,parseInt(numBuf))-1);numBuf='';e.preventDefault();return}
  if(['ArrowRight','PageDown',' ','Enter'].includes(k)){go(i+1);e.preventDefault()}
  else if(['ArrowLeft','PageUp','Backspace'].includes(k)){go(i-1);e.preventDefault()}
  else if(k==='Home')go(0);else if(k==='End')go(8);
- else if(k==='n'||k==='N'){document.getElementById('notes').classList.toggle('on');fit()}
+ else if(k==='n'||k==='N'){$('notes').classList.toggle('on');fit()}
  else if(k==='s'||k==='S'){document.body.classList.toggle('full');tick()}
  else if(k==='t'||k==='T'){if(run){acc+=now()-t0;slideAcc+=now()-slideStart;run=false}else{t0=now();slideStart=now();run=true}tick()}
  else if(k==='r'||k==='R'){run=false;acc=0;slideAcc=0;laps=[];tick()}
  else if(k==='l'||k==='L')showLaps();
+ else if(k==='?'){$('help').classList.contains('on')?$('help').classList.remove('on'):help()}
+ else if(k==='Escape'){$('help').classList.remove('on');$('laps').style.display='none'}
  else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
-document.getElementById('stage').addEventListener('click',e=>{if(e.target.closest('#notes'))return;go(e.clientX>innerWidth/2?i+1:i-1)});
-if(location.search.includes('notes'))document.getElementById('notes').classList.add('on');
+$('stage').addEventListener('click',e=>{if(!getSelection().isCollapsed)return;go(e.clientX>innerWidth/2?i+1:i-1)});
+if(location.search.includes('notes'))$('notes').classList.add('on');
 addEventListener('resize',fit);S[i].classList.add('cur');fit();draw();setInterval(tick,250);
+if(!location.hash&&!location.search)help(3800);
 """
 
-CSS += EXTRA_CSS.replace("ACCENT", ACCENT).replace("INK", INK).replace("SUB", SUB).replace("LINE", LINE)
-
+HELP = "→/Space 다음 · ← 이전 · 숫자+Enter 그 장으로 · N 노트 · S 짧은 판/전체판 · T 타이머 · R 처음 · L 장별 기록 · F 전체 화면 · ? 도움말"
 stamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+BODY = (f"""<main id="stage"><div id="deck">{''.join(SLIDES)}</div></main>
+<aside id="notes"><div id="nbar"></div><div id="nhead"></div><div id="nko"></div><div id="ntext"></div></aside>
+<aside id="laps"></aside><div id="help">{HELP}</div>
+<script>const NOTES={json.dumps(notes, ensure_ascii=False)};const TL={json.dumps(T['tl'], ensure_ascii=False)};{JS}</script>""")
+
+
+def font_b64(text):
+    """덱에 쓰인 글자만 남긴 Pretendard(OFL) — 라이선스 이름표(name 표)는 그대로 둔다."""
+    from fontTools.ttLib import TTFont
+    from fontTools import subset
+    f = TTFont(ASSET / "PretendardVariable.woff2")
+    o = subset.Options()
+    o.flavor, o.layout_features, o.name_IDs, o.name_languages, o.notdef_outline = "woff2", ["*"], ["*"], ["*"], True
+    sub = subset.Subsetter(o)
+    sub.populate(text=text + "".join(chr(c) for c in range(32, 127)))
+    sub.subset(f)
+    buf = io.BytesIO()
+    f.flavor = "woff2"
+    f.save(buf)
+    return base64.b64encode(buf.getvalue()).decode()
+
+
+def img_b64(name):
+    return base64.b64encode((ASSET / name).read_bytes()).decode()
+
+
+FONT = font_b64(html.unescape(re.sub(r"<[^>]+>", " ", BODY)) + json.dumps(notes, ensure_ascii=False))
+OFL = (ASSET / "OFL.txt").read_text(encoding="utf-8").replace("--", "—")
+ASSET_CSS = ("@font-face{font-family:Deck;src:url('data:font/woff2;base64," + FONT + "') format('woff2');font-weight:100 900;font-display:swap}"
+             ".hero{background-image:url('data:image/webp;base64," + img_b64("hero.webp") + "')}"
+             ".uses .art{background-image:url('data:image/webp;base64," + img_b64("uses.webp") + "')}"
+             ".hand{background-image:url('data:image/webp;base64," + img_b64("hand.webp") + "')}")
 page = f"""<!DOCTYPE html>
 <html lang="{LANG}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{T['page_title']}</title>
-<!-- 초안 · 팀 확인 전 · 만든 때 {stamp} · 화면 = 해외발표_7분_화면구성_v3_261217.md · 노트 = {(SCRIPT_KO if LANG == 'ko' else SCRIPT_EN).name} · 다시 만들기 = 덱만들기_해외발표.py{' --ko' if LANG == 'ko' else ''} -->
-<style>{CSS}</style></head>
-<body><div id="stage"><div id="deck">{''.join(SLIDES)}</div></div>
-<div id="notes"><div id="nbar"></div><div id="nhead" style="font-weight:700"></div><div id="nko"></div><div id="ntext"></div></div>
-<div id="laps"></div><div id="help">→/Space 다음 · ← 이전 · 숫자+Enter 그 장으로 · N 노트 · S 짧은/전체 · T 타이머 · R 처음 · L 장별 기록 · F 전체 화면</div>
-<script>const NOTES={json.dumps(notes, ensure_ascii=False)};const TL={json.dumps(T['tl'], ensure_ascii=False)};{JS}</script></body></html>"""
+<!-- 초안 · 만든 때 {stamp} · 화면 디자인 = 박세준 개선버전(커밋 61e69a8) · 내용 = 덱 v4 + 12/19 결정(4장 도구 줄 · 7장 사업 줄) + 독립 검토 반영(v7) · 노트 = {(SCRIPT_KO if LANG == 'ko' else SCRIPT_EN).name} · 다시 만들기 = 덱만들기_해외발표.py{' --ko' if LANG == 'ko' else ''}{' --lite' if LITE else ''}{' --pitch' if PITCH else ''} -->
+<!-- 삽화 세 장: AI 이미지 생성 그림(박세준 개선버전에서 가져와 크기만 줄임 · 덱_자료/README.md) · Illustrative only -->
+<!-- 글꼴: Pretendard(이 덱에 쓰인 글자만 남김) · {OFL} -->
+<style>{CSS}</style>
+<style>{ASSET_CSS}</style></head>
+<body>{BODY}</body></html>"""
 OUT.write_text(page, encoding="utf-8")
 print(OUT.name, LANG, len(page), "bytes ·", "영어 짧은 판 합", sum(n["short"] for n in notes), "단어 · 목표 합", sum(n["target"] for n in notes), "초")
