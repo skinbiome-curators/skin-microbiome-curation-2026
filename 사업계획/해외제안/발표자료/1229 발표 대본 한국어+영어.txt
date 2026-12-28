@@ -1,0 +1,215 @@
+표지)
+안녕하세요, 팀 우리를놓아조의 발표자 이승민입니다. 
+저희는 시퀀싱을 외부에 맡기는 스킨케어 연구팀을 위한 
+피부 마이크로바이옴 효능 데이터 점검 서비스를 제안합니다.
+제품 사용 전과 사용 후의 시료가 서로 다른 시퀀싱 작업에서 읽히면
+그 차이가 제품 효과인지 다른 요인 때문인지 확인할 수 없습니다. 
+
+Hi everyone. I'm Seungmin Lee from Dong-eui University in Korea.
+When a skincare product is tested, skin samples are taken before and after use. 
+If those samples are sequenced in separate runs, you can't tell whether the change 
+comes from the product, or from the run.
+
+That's what we check, for skincare research teams that outsource sequencing.
+
+2)
+실제로 공개된 스킨케어 시험을 저희가 다시 분석해 보았습니다. 
+피험자 25명의 피부를 제품 사용 전과 2주, 4주 뒤에 비교한 연구입니다. 
+분석 결과, 사용 전 시료에서 세균 구성의 약 60퍼센트가 피부 상재균이 아닌 균인 것을 확인했습니다. 
+그래서 원자료 파일을 열어 봤더니, 사용 전 시료 스물다섯 개는 모두 런 242에서, 
+4주 뒤 시료는 모두 런 243에서 시퀀싱한 것을 확인했습니다. 
+시점이 바뀌면서 런도 함께 바뀐 것입니다. 
+
+Here's a real case. We re-analysed a published skincare trial with 25 participants, 
+sampled before use and after two and four weeks.
+In the pre-use samples, about 60 percent of the bacteria were non-skin bacteria. 
+So we opened the raw data files.
+All 25 pre-use samples were sequenced in run 242. All week-four samples, in run 243.
+
+When the timepoint changed, the run changed too.
+
+3) 
+여기서 시퀀싱 런이란 무엇일까요? 
+시퀀싱 런은 여러 시료의 DNA 염기서열을 한꺼번에 읽기 위해서 장비를 한 번 돌리는 작업입니다. 
+구체적인 과정은 화면에 보이는 4개의 단계로 이루어지며, 
+런이 다르면 시료의 분석 날짜, 시약, 장비 상태 같은 여러 실험 조건이
+함께 달라질 수 있어, 같은 시료도 다르게 읽힐 수 있습니다.
+
+So, what is a run? A run is one pass of the sequencer.
+Each sample gets a DNA tag, the samples are mixed, the machine reads them all at once, 
+and the reads are sorted back by tag.
+When the run changes, the date, the reagents and the machine's state can change too. 
+So the same sample can give different results.
+
+4) 
+조금 더 쉽게 체중계로 비유해서 설명하자면, 
+다이어트 전에는 A 체중계로 70킬로그램, 후에는 B 체중계로 68킬로그램이 나왔다고 할 때
+만약 B 체중계가 원래 2킬로그램 적게 나온다면, 정말 2킬로그램이 빠졌다고 할 수 있을까요?
+같은 사람을 두 체중계에 함께 올려 본 적이 없다면, 확인할 방법도 없습니다.
+
+Think of a bathroom scale. Before a diet, scale A says 70 kilograms.
+After the diet, scale B says 68.
+But what if scale B always reads 2 kilograms low?
+
+Did you really lose 2 kilograms? If you never stood on both scales, there's no way to know.
+
+5)
+런의 영향을 살펴보려면 먼저 시료별 런 번호가 필요합니다.
+그런데 런 번호가 늘 남아 있지는 않았습니다. 공개 피부 연구 마흔여덟 건을 살펴보니, 
+스물세 건은 공개 파일에 런 정보가 없었습니다. 전문가에게도 물었습니다. 
+마이크로바이옴 연구원께서는 처음에 저희가 런의 영향을 너무 크게 봤을 수 있다고 지적하셨습니다.
+다만 앞의 시험처럼 시점마다 런이 다르고 공통 대조 시료가 없으면, 
+나중에는 런의 영향을 가려내기 어렵다고 하셨습니다. 
+
+To check the run effect, you first need each sample's run number. 
+But run numbers aren't always kept.
+Of 48 public skin studies we checked, 23 had no run information.
+
+We also asked experts. 
+To be fair, a microbiome researcher told us we might be overestimating the run effect.
+But the researcher added: with one run per timepoint and no shared control, 
+the run effect is hard to separate later.
+
+6)
+그래서 저희는 시퀀싱 전에 함께 점검하자고 제안합니다.
+왼쪽은 앞에서 본 시험의 실제 배정입니다. 사용 전, 후 시료가 각각 다른 런에만 있어
+제품 효과와 런의 영향을 가를 수 없습니다. 이것을 교란이라고 합니다. 
+오른쪽처럼 13명의 전후 시료는 런 A에, 12명은 런 B에 묶으면 어느 런을 보든 
+같은 사람의 전후를 비교할 수 있습니다. 
+또한, 균이 적은 피부 시료에는 런마다 음성 대조와 모의 군집을 넣도록 함께 권합니다.
+
+That's why we offer a free check of the run assignment, before sequencing.
+On the left is the actual assignment in that trial. 
+Pre-use and post-use samples each sat in a different run, 
+so the product effect and the run effect can't be separated.
+This is called confounding.
+On the right, 13 people go into run A and 12 into run B, with both timepoints in each run. 
+Now you can compare the same person, before and after, in either run.
+And because skin samples carry very few bacteria, 
+we also recommend a negative control and a mock community in every run.
+
+7)
+시퀀싱이 끝나면 두 파일을 제공합니다.
+결론을 담은 PDF 보고서와, 그 근거를 직접 확인할 수 있는 시료별 기록표입니다.
+
+After sequencing, teams get two files: a PDF report with the conclusions, 
+and a per-sample run record to check the evidence themselves.
+This report is the part we plan to charge for.
+
+8)
+보고서 두 번째 쪽은 첫 번째 쪽의 런 대조를 바탕으로 
+오염 점검과 마이크로바이옴 통계를 함께 담습니다. 
+이 견본은 앞에서 본 공개 피부 시험으로 만들었습니다. 
+원 논문은 대표적인 피부 상재균인 큐티박테리움의 비율이 
+제품 사용 전 약 10퍼센트에서 4주 뒤 약 26퍼센트로 높아졌다고 보고했습니다.
+다만 대조군이 없고, 사용 전후 시료의 런이 달랐습니다.
+또한 사용 전 런에만 피부 상재균이 아닌 균의 비율이 약 60퍼센트였고, 
+이 균을 빼고 다시 계산하자, 큐티박테리움의 증가가 거의 사라졌습니다. 
+오염이라고 단정할 수 없지만, 제품 효과라고 확신할 수도 없습니다. 
+보고서는 이 한계를 그대로 적어 드립니다. 
+
+Page two adds a contamination check and microbiome statistics, built on the run check from page one.
+This sample report uses the public trial we just saw. 
+The original paper reported that Cutibacterium, one of the most common skin bacteria, 
+rose from about 10 percent to about 26 percent after four weeks.
+But there was no control group, and the runs differed before and after. 
+And only the pre-use run had about 60 percent non-skin bacteria.
+When we removed them and recalculated, the increase almost disappeared.
+
+We can't call it contamination. 
+But we can't call it a product effect either. Our report shows these limits clearly.
+
+9)
+비슷한 도구와 서비스도 살펴봤습니다. 
+배정 도구는 시료가 다 모인 뒤에 쓰는 도구입니다. 실제로 시료는 시점마다 나뉘어 들어오고, 
+저희가 물어본 피부 시험 기업은 런 배정을 업체에 맡기고 있었습니다. 
+업체에 따라 음성 대조나 심층 분석도 제공합니다. 
+하지만 계획과 실제 런을 맞춰 보고, 런마다 균 구성까지 함께 보는 곳은 찾아본 범위에서 없었습니다. 
+앞의 시험에서 사용 전 런에만 몰린 균도, 이 둘을 나란히 놓았을 때 보였습니다. 
+저희가 더하는 것은 이 연결입니다.
+
+We also looked at existing tools and services, and they do their job well.
+Assignment tools are designed for samples that have all been collected. 
+But in practice, samples arrive at different timepoints, 
+and the skin-testing company we asked leaves run assignment to its sequencing provider.
+
+Some providers also offer negative controls or in-depth analysis. 
+But as far as we could find, no one matches planned runs against actual runs
+and also checks the bacteria in each run.
+The non-skin bacteria in the pre-use run only showed up when we put those two side by side.
+
+That link is what we add.
+
+10)
+많은 연구팀은 이미 시퀀싱과 분석에 돈을 지불합니다. 
+피부 한정이 아닌 시장 전체의 크기이지만, 
+마이크로바이옴 시퀀싱은 20억에서 30억 싱가포르 달러, 
+분석 서비스는 53억에서 85억 싱가포르 달러로 추정됩니다. 
+타깃 고객은 시퀀싱을 외부에 맡기는 스킨케어 효능 시험을 하는 연구팀입니다. 
+그다음은 시료가 계속 들어오는 기관입니다. 
+
+Many research teams already pay for this work. 
+Microbiome sequencing is estimated at 2 to 3 billion Singapore dollars, 
+and analysis services at 5.3 to 8.5 billion.
+These are whole markets, not just skin, and not our share.
+We start with one group: skincare efficacy trial teams that outsource sequencing. 
+Next come organizations with a steady flow of samples.
+
+11)
+연구 한 건마다 분석 보고서로 수익을 창출하며, 
+시료가 계속 들어오는 기관과는 연간 계약으로 진행하려고 합니다. 
+2028년 이후에는, 정도관리 기관의 숙련도 평가에 런 배정 점검 항목을 넣는 것을 구상합니다. 
+아직 매출은 없으며, 서비스 수요도 확인 전입니다. 
+
+We plan to charge per study, for the analysis report. The pre-check stays free.
+With organizations that have a steady flow of samples, we plan annual contracts.
+From 2028, we're exploring a run-assignment check 
+as part of the proficiency tests offered by external quality assessment providers.
+We're pre-revenue. Our first joint study will test whether teams will pay, and how much.
+
+12)
+그래서 첫 공동 연구를 함께할 연구팀을 찾고 있습니다. 
+점검부터 보고서까지, 비용은 받지 않습니다. 
+대신 시퀀싱 배정을 바꾸는 것이 필요하고 가능한지, 보고서 한 건에 며칠이 걸리는지, 
+다음 연구에 비용을 낼 의향이 있는지 확인하고 
+이 결과로 가격과 첫 유료 계약을 정하려고 합니다. 
+
+So we're looking for one research team for our first joint study. 
+From the pre-check to the report, it's free.
+In return, we'll measure three things: whether the assignment needed to change and could be changed, how many days one report takes, and whether the team would pay for the next study.
+These results will set our price and our first paid contract.
+
+If you know a team planning a skincare trial, please introduce us.
+
+13)
+저희 서비스는 피부 분야의 점검으로 시작합니다.
+장기적으로는, 연구마다 쌓이는 데이터를 모아 모든 마이크로바이옴 분야를 아우르는 
+특화 분석 ai를 만들겠습니다. 믿을 수 있는 데이터가, 믿을 수 있는 ai를 만듭니다. 
+그 첫 데이터를 함께 만들 첫 파트너가 되어 주십시오. 감사합니다. 
+
+We start with run checks for skin. Every study adds run records.
+Over time, with our partners' consent, 
+we'll use them to build an analysis AI for every field of microbiome research.
+
+Trustworthy data builds trustworthy AI.
+Be our first partner, and build that first dataset with us.
+
+Thank you.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
