@@ -22,10 +22,6 @@ def main():
             c = collections.Counter(r[key] for r in sub)
             for k, v in sorted(c.items(), key=lambda x: -x[1]):
                 out.append([key, grp, len(sub), k, v])
-    with open(OUT, 'w', encoding='utf-8', newline='') as f:
-        w = csv.writer(f, delimiter='\t'); w.writerow(['무엇', '묶음', '연구 수', '분류', '건수']); w.writerows(out)
-    for r in out:
-        print('\t'.join(map(str, r)))
     names = collections.Counter(x.strip() for r in rows for x in r['시퀀싱 곳'].split(';') if x.strip() and r['시퀀싱'].startswith('업체'))
     print('\n시퀀싱 업체 이름(업체로 보임 포함):', dict(names))
     names = collections.Counter(x.strip() for r in rows for x in r['분석 곳'].split(';') if x.strip() and r['분석'].startswith('업체'))
@@ -37,6 +33,17 @@ def main():
     print('회사 저자 연구의 층 · 시퀀싱 · 분석:')
     for r in auth:
         print('  ', r['study'], r['층'], r['회사 저자 · 회사 돈'], '|', r['시퀀싱'], '|', r['분석'], r['분석 곳'])
+    read = [r for r in rows if r['시퀀싱'] not in ('논문 못 찾음', '본문 없음')]
+    for label, sub in [('회사 저자 또는 회사 돈', [r for r in read if r in money or r in auth]), ('회사 저자', auth), ('회사 돈(자금 · 후원)', money)]:
+        for grp, g in [('본문 읽음', sub)] + [(f'층 {c}', [r for r in sub if r['층'] == c]) for c in ['가', '나', '다', '라']]:
+            n = len(read) if grp == '본문 읽음' else len([r for r in read if r['층'] == grp[-1]])
+            out.append(['회사', grp, n, label, len(g)])
+        for k, v in sorted(collections.Counter(r['분석'] for r in sub).items(), key=lambda x: -x[1]):
+            out.append(['회사 · 분석', label, len(sub), k, v])
+    with open(OUT, 'w', encoding='utf-8', newline='') as f:
+        w = csv.writer(f, delimiter='\t'); w.writerow(['무엇', '묶음', '연구 수', '분류', '건수']); w.writerows(out)
+    for r in out:
+        print('\t'.join(map(str, r)))
 
 if __name__ == '__main__':
     main()
