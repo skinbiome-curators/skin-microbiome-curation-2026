@@ -9,7 +9,7 @@ def one(a, b):
     s = s.replace(a, b)
 
 one('<html lang=ko>', '<html lang=en>')
-one('<title>피부 마이크로바이옴 데이터 점검 · 동의대학교</title>', '<title>Skin microbiome data check · Dong-eui University</title>')
+one('<title>피부 마이크로바이옴 데이터 점검 · 동의대학교</title>', '<title>Skin microbiome data check · Team 2</title>')
 one('#case .lead:after{content:"  제품 효과와 런의 영향을 구분하기 어렵습니다."}',
     '#case .lead:after{content:"  The product effect and the run effect are hard to separate."}')
 assert s.count("content:'시점과 런이 함께 달라져 제품 효과와 런의 영향을 구분할 수 없습니다.'") == 2
@@ -108,7 +108,7 @@ dots = lambda n, cls: f'<div class="dots {cls}">' + '<i></i>' * n + '</div>'
 pairs = lambda n: '<div class="dots both">' + '<span class=pair><i></i><i></i></span>' * n + '</div>'
 
 MAIN = f'''<main>
-<section id=cover><img data-a="face" alt="Close-up of skin"><article>For teams running skincare trials<h1>Skin microbiome<br><mark>data check</mark></h1></article><footer><b>Dong-eui University</b>　Soomi Jang　Seungmin Lee　Sejun Park</footer><span class="number">01</span></section>
+<section id=cover><img data-a="face" alt="Close-up of skin"><article>For teams running skincare trials<h1>Skin microbiome<br><mark>data check</mark></h1></article><footer><b>Team 2</b>　Soomi Jang　Seungmin Lee　Sejun Park</footer><span class="number">01</span></section>
 <section id=intro><img data-a="product" alt="Benzac Microbiome Equaliser package"><h1 class=ad><span>A moisturiser sold in Singapore</span>Benzac<br><mark>Microbiome</mark> Equaliser</h1><h1 class=ask>How would you check<br>whether skin microbes<br><mark>really changed?</mark></h1><span class="number">02</span></section>
 <section id=bio><h2>How do the <mark>microbes</mark> on our skin change?</h2><p class=lead>Teams compare which microbes are present, and in what proportions, before and after use.</p>
 <div class=grid><figure><div class=crop><img data-a="face" alt="Skin surface on the cheek"></div><figcaption>Skin<span>Samples taken before and after use</span></figcaption></figure>
@@ -162,7 +162,7 @@ MAIN = f'''<main>
 <small>Plan · target dates: [team to fill] · the yardstick is agreed with the research team before the study starts</small><span class="number">14</span></section>
 <section id=closing><h2>Did the skin microbes really change<br>because of the <em>cosmetic</em>?</h2>
 <p>We’d like to run a research team’s first study with them, free.<br>Please introduce us to teams in Singapore planning a skin-effect trial.</p>
-<footer><div class=roles><span>Soomi Jang · Presenter, evidence &amp; business plan</span><span>Seungmin Lee · Business-plan review</span><span>Sejun Park · Design &amp; Q&amp;A</span></div>Dong-eui University · [team email] · [QR: sample report]</footer><span class="number">15</span></section>
+<footer><div class=roles><span>Soomi Jang · Presenter, evidence &amp; business plan</span><span>Seungmin Lee · Business-plan review</span><span>Sejun Park · Design &amp; Q&amp;A</span></div></footer><span class="number">15</span></section>
 <section id=quotes class=business><p class=back>Back-up slide · for questions</p><h2>Is the <mark>cheapest provider</mark> always the best?</h2>
 <p>Hypothetical · 25 people, 50 samples · due 3 weeks after the last sample arrives</p>
 <table class="quotes plain"><thead><tr><th>Item</th><th>Provider A</th><th>Provider B</th><th>Provider C</th></tr></thead>
