@@ -71,7 +71,7 @@ h1,h2{letter-spacing:-.03em}
 #different article.ours{background:#e3ffda;border:2px solid #29be0d}
 #different h3{font-size:29px}
 #different article p{font-size:24px;margin-top:16px;color:#3a3a3e;line-height:1.45}
-#different .fact{font-size:29px;color:#1d1d1f;margin-top:44px;font-weight:620}
+#different .fact{font-size:26px;color:#1d1d1f;margin-top:44px;font-weight:620}
 #price .money{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:24px;width:1100px;margin:54px auto 0}
 #price article{border:1.5px solid #c7c7cb;border-radius:22px;padding:26px 18px;height:246px}
 #price article.paid{background:#e3ffda;border:2px solid #29be0d}
@@ -93,6 +93,9 @@ h1,h2{letter-spacing:-.03em}
 #next .now{font-size:22px}
 #closing .roles{display:flex;justify-content:center;gap:36px;margin-bottom:6px}
 #quotes p{font-size:24px}
+#case .cite{font-size:19px;color:#a9a9af;margin-top:26px}
+#different .ai{font-size:23px;color:#57575c;margin-top:16px}
+#next .road{margin-top:46px}
 #recalc .bars{width:980px;margin:40px auto 0;text-align:left}
 #recalc .grp{margin-top:26px}
 #recalc .grp>b{font-size:26px}
@@ -109,7 +112,7 @@ pairs = lambda n: '<div class="dots both">' + '<span class=pair><i></i><i></i></
 
 MAIN = f'''<main>
 <section id=cover><img data-a="face" alt="Close-up of skin"><article>For teams running skincare trials<h1>Skin microbiome<br><mark>data check</mark></h1></article><footer><b>Team 2</b>　Soomi Jang　Seungmin Lee　Sejun Park</footer><span class="number">01</span></section>
-<section id=intro><img data-a="product" alt="Benzac Microbiome Equaliser package"><h1 class=ad><span>A moisturiser sold in Singapore</span>Benzac<br><mark>Microbiome</mark> Equaliser</h1><h1 class=ask>How would you check<br>whether skin microbes<br><mark>really changed?</mark></h1><span class="number">02</span></section>
+<section id=intro><img data-a="product" alt="Benzac Microbiome Equaliser package"><h1 class=ad><span>A moisturiser sold in Singapore</span>Benzac<br><mark>Microbiome</mark> Equaliser</h1><h1 class=ask>How would you check<br>whether skin microbes<br><mark>really changed?</mark></h1><small>Retailer listing: watsons.com.sg · not the product in the study that follows</small><span class="number">02</span></section>
 <section id=bio><h2>How do the <mark>microbes</mark> on our skin change?</h2><p class=lead>Teams compare which microbes are present, and in what proportions, before and after use.</p>
 <div class=grid><figure><div class=crop><img data-a="face" alt="Skin surface on the cheek"></div><figcaption>Skin<span>Samples taken before and after use</span></figcaption></figure>
 <div class="arrow second">→</div><figure class=second><img data-a="micro" alt="Illustration of microbes on the skin surface"><figcaption>Skin microbiome<span>The microbes living on skin</span></figcaption></figure>
@@ -119,50 +122,50 @@ MAIN = f'''<main>
 <figure class=sheet><img data-a="face" alt="First print"><figcaption>First print</figcaption></figure>
 <figure class="sheet faint"><img data-a="face" alt="Second print, slightly paler"><figcaption>Second print</figcaption></figure>
 <p>Colours can shift with the state of the ink and nozzles.</p></div>
-<div class=mapping><h2>Same machine, <mark>different runs</mark>, different results</h2><p>A sequencing machine reads many samples’ DNA in one go — one ‘run’.</p>
+<div class=mapping><h2>Same machine, different runs — <mark>results can differ</mark></h2><p>A sequencing machine reads many samples’ DNA in one go — one ‘run’.</p>
 <img data-a="seq" alt="Sequencing machine"><table><tr><th>Printer</th><th>Sequencing machine</th></tr><tr><td>One print</td><td>One sequencing run</td></tr><tr><td>Ink and nozzles</td><td>Reagents and machine state</td></tr><tr><td>Colour difference</td><td>Difference in measurements</td></tr></table></div><span class="number">04</span></section>
 <section id=case><h2>We analysed data from 25 people in a study of a different product</h2><p class=lead>In the paper, the average share of one skin bacterium, <i>Cutibacterium</i>, rose from 10.01% to 26.41%.</p>
 <div class=grid><figure><img data-a="samples" alt="25 samples"><figcaption>25 samples before use</figcaption><b class=run><mark>Run 242</mark></b></figure>
 <img class=device data-a="seq" alt="Sequencing machine"><figure><img data-a="samples" alt="25 samples"><figcaption>25 samples after 4 weeks</figcaption><b class=run><mark>Run 243</mark></b></figure></div>
 <small>Average relative abundance: Hwang et al. (2021) · Run assignment: our reanalysis of ENA PRJEB44885 · Week 0 vs week 4</small>
 <div class=black><div class=q><h2>Did this change come from<br>the <em>cosmetic</em>,<br>or from the <em>run</em>?</h2></div>
-<div class=conclusion><h2>In this study, the two<br><em>could not be separated.</em></h2><p>Testing again to prove the effect would cost more time and money.</p></div>
+<div class=conclusion><h2>In this study, the two<br><em>could not be separated.</em></h2><p>Testing again to prove the effect would cost more time and money.</p><p class=cite>Correction methods “cannot work if batch completely confounds the key variable” — Ling et al. 2022 (ConQuR)</p></div>
 </div><span class="number">05</span></section>
 <section id=evidence class=business><h2>We checked 48 public skin-microbiome studies ourselves</h2><div class=total>23 <span>/ 48</span></div><p>Run assignment could not be confirmed from the public data</p><small>The institutions may hold internal records · Our review of public files, December 2026</small><span class="number">06</span></section>
 <section id=who class=business><h2>Who decides the <mark>run assignment?</mark></h2>
 <div class=flow><figure><img data-a="lab" alt="Researcher reviewing a test plan"><figcaption>Research team</figcaption></figure><div class=routes><span>samples · order form</span></div><div class=firms><div>Sequencing provider<br>or facility<b class=assign>assigns samples to runs</b></div></div></div>
 <p class=note>We don’t know how the earlier trial’s runs were assigned.</p><span class="number">07</span></section>
-<section id=headline class=business><p class=tag>Plan</p><h2>To read results as product effects,<br>we start with <mark>the order form</mark></h2>
+<section id=headline class=business><p class=tag>Plan</p><h2>So results can speak for the product,<br>we start with <mark>the order form</mark></h2>
 <div class=lanes>
 <div class=lane><div class=node>Research team</div><div class="line"><span>samples · order form · sequencing fee</span></div><div class=node>Sequencing provider</div></div>
 <div class=lane><div class="node us">Us</div><div class="line dash"><span>order-form wording · run-record template · report after results</span></div><div class=node>Research team</div></div>
 </div>
-<div class=things><article><b>Order-form wording</b><p>“Sequence each participant’s before and after samples in the same run. Provide a run record for every sample.”</p></article><article><b>Run-record template</b><table class=mini><tr><th>Sample</th><th>Week</th><th>Run</th><th>Flow cell</th></tr><tr><td>S01-0</td><td>0</td><td>…</td><td>…</td></tr><tr><td>S01-4</td><td>4</td><td>…</td><td>…</td></tr></table></article><article><b>Sample report, page 1</b><p>Which run each time point was read in — and what the data can and cannot show.</p></article></div>
+<div class=things><article><b>Order-form wording</b><p>“Sequence each participant’s before and after samples in the same run. Provide a run record for every sample.”</p></article><article><b>Run-record template</b><table class=mini><tr><th>Sample</th><th>Run</th><th>Flow cell</th><th>Date</th></tr><tr><td>S01, week 0</td><td>…</td><td>…</td><td>…</td></tr><tr><td>S01, week 4</td><td>…</td><td>…</td><td>…</td></tr></table></article><article><b>Report after results</b><p>Which run each sample was read in, and how far the results can be trusted. Paid from study two (plan).</p></article></div>
 <span class="number">08</span></section>
 <section id=order class=business><h2>A <mark>hypothetical</mark> order</h2>
 <div class=card><p class=facts><b>25 people</b> · <b>50 samples</b>, before and after use · results due <b>3 weeks after the last sample arrives</b></p>
 <h3>Two lines the team adds to the order form</h3><ol><li>Each person’s before and after samples go in the <b>same run</b>.</li><li>A <b>run record</b> for every sample (run number · flow cell · date).</li></ol></div>
 <p class=tag2>Hypothetical · providers’ answers and any extra cost: not yet confirmed</p><span class="number">09</span></section>
-<section id=compare class=business><h2>Before the study, <mark>review the run assignment</mark></h2><div class=examples><article class=actual><h3>The published study</h3><div class=band><b>Run 242<span>25 before use</span></b>{dots(25,'before')}</div><div class=band><b>Run 243<span>25 after use</span></b>{dots(25,'after')}</div></article><div class=arr>→</div><article class=proposed><h3>Example of our proposal</h3><div class=band><b>Run 1<span>13 people, before &amp; after</span></b>{pairs(13)}</div><div class=band><b>Run 2<span>12 people, before &amp; after</span></b>{pairs(12)}</div></article></div><small>Black = before use · Green = after use · Each stacked pair is one person · Proposal is an example</small><span class="number">10</span></section>
+<section id=compare class=business><h2>Before the study, <mark>review the run assignment</mark></h2><div class=examples><article class=actual><h3>The published study</h3><div class=band><b>Run 242<span>25 before use</span></b>{dots(25,'before')}</div><div class=band><b>Run 243<span>25 after use</span></b>{dots(25,'after')}</div></article><div class=arr>→</div><article class=proposed><h3>Example of our proposal</h3><div class=band><b>Run 1<span>13 people, before &amp; after</span></b>{pairs(13)}</div><div class=band><b>Run 2<span>12 people, before &amp; after</span></b>{pairs(12)}</div></article></div><small>Black = before use · Green = after use · Each stacked pair is one person · Proposal is an example<br>Methods papers: spread groups across batches, or store samples and process them together (Leek 2010 · Kim 2017)</small><span class="number">10</span></section>
 <section id=report class=business><h2>After the results, <mark>a check</mark> — a sample from a public trial</h2>
 <div class=page><header><b>Run assignment &amp; quality review</b><span>Sample report · public data, ENA PRJEB44885</span></header>
 <div><h3>Findings</h3><ul><li>All 25 participants’ before-use and week-4 samples were read in different runs.</li><li>No run was shared by the two time points, so the run effect cannot be separated from the before–after difference.</li><li>Proportions per time point can be reported, but there is not enough basis to read the difference as a product effect.</li></ul></div>
 <div><table class=runs><tr><th>Time point</th><th>Samples</th><th>Run (samples)</th></tr><tr><td>Week 0</td><td>25</td><td>242 (25)</td></tr><tr><td>Week 2</td><td>25</td><td>241 (22), 244 (3)</td></tr><tr><td>Week 4</td><td>25</td><td>243 (25)</td></tr></table>
 <p class=need><b>Needs checking:</b> the planned assignment table is not in the public data, so plan and actual runs could not be compared.</p></div></div>
 <small>English summary of our 3-page sample report (written in Korean) · one public trial</small><span class="number">11</span></section>
-<section id=different class=business><h2>Good services already exist — <mark>we add one condition</mark></h2>
+<section id=different class=business><h2>Good services already exist — <mark>here’s what we add</mark></h2>
 <div class=three><article><h3>Sequencing providers &amp; facilities</h3><p>Study-design advice on request</p></article><article><h3>Sequencing marketplaces</h3><p>Help you find a provider<br>One point of contact</p></article><article class=ours><h3>Us</h3><p>Before &amp; after in the same run<br>+ analysis report after results</p></article></div>
-<p class=fact>Of 16 service pages we read, <b>none</b> said they split runs evenly by default.</p><small>Public web pages, December 2026 · 7 of 16 offer design advice on request<br>Pages show only what providers publish · we found no Singapore facility page</small><span class="number">12</span></section>
+<p class=fact>Of 16 service pages we read, <b>none</b> said they spread samples evenly across runs by default.</p><p class=ai>AI can run these checks too — but without a run record, it can’t tell either.</p><small>Public web pages, December 2026 · 7 of 16 offer design advice on request<br>Pages show only what providers publish · we found no Singapore facility page</small><span class="number">12</span></section>
 <section id=price class=business><h2>One study — <mark>how we would charge</mark></h2>
-<div class=money><article><span>Before ordering</span><h3>Adding the condition</h3><b>Free</b></article><article class=paid><span>After the results</span><h3>Analysis report</h3><b>First study free,<br>then per study (plan)</b></article><article><span>Sequencing</span><h3>Sequencing fee</h3><b>Paid directly<br>to the provider</b></article></div>
-<p class=why>Why pay: the report does the analysis and states how far the results can be trusted.</p><small>No one has paid yet · we will ask for a price in the first study</small><span class="number">13</span></section>
+<div class=money><article><span>Before ordering</span><h3>Order-form lines</h3><b>Free</b></article><article class=paid><span>After the results</span><h3>Analysis report</h3><b>First study free,<br>then per study (plan)</b></article><article><span>Sequencing</span><h3>Sequencing fee</h3><b>Paid directly<br>to the provider</b></article></div>
+<p class=why>Why pay: the report does the analysis and states how far the results can be trusted.</p><small>No one has paid yet · in the first study, we’ll ask what price would make sense</small><span class="number">13</span></section>
 <section id=next class=business><h2>Where we are, <mark>and what’s next</mark></h2>
 <p class=now><b>Now</b> — revenue 0 · partner providers &amp; research teams 0 · 48 public studies checked · 1 sample report</p>
 <div class=road><article><b>01</b><h3>Ask providers</h3><p><strong>2+ sequencing providers</strong><br>Do they accept the condition?<br>At what price?</p></article><article><b>02</b><h3>First study, free</h3><p><strong>1 research team</strong><br>Measure usefulness, price<br>and our time per study</p></article><article><b>03</b><h3>Paid from study two</h3><p><strong>If the yardstick is met</strong><br>Do they come back?</p></article></div>
-<small>Plan · target dates: [team to fill] · the yardstick is agreed with the research team before the study starts</small><span class="number">14</span></section>
+<small>Plan · dates not yet set · Yardstick, agreed before the study: the report changed a decision ·<br>the team names a price for its next study · our cost per study is below that price</small><span class="number">14</span></section>
 <section id=closing><h2>Did the skin microbes really change<br>because of the <em>cosmetic</em>?</h2>
 <p>We’d like to run a research team’s first study with them, free.<br>Please introduce us to teams in Singapore planning a skin-effect trial.</p>
-<footer><div class=roles><span>Soomi Jang · Presenter, evidence &amp; business plan</span><span>Seungmin Lee · Business-plan review</span><span>Sejun Park · Design &amp; Q&amp;A</span></div></footer><span class="number">15</span></section>
+<footer><div class=roles><span>Soomi Jang · Presenter, evidence &amp; business plan</span><span>Seungmin Lee · Business-plan review</span><span>Sejun Park · Design &amp; Q&amp;A prep</span></div></footer><span class="number">15</span></section>
 <section id=quotes class=business><p class=back>Back-up slide · for questions</p><h2>Is the <mark>cheapest provider</mark> always the best?</h2>
 <p>Hypothetical · 25 people, 50 samples · due 3 weeks after the last sample arrives</p>
 <table class="quotes plain"><thead><tr><th>Item</th><th>Provider A</th><th>Provider B</th><th>Provider C</th></tr></thead>
@@ -174,7 +177,7 @@ MAIN = f'''<main>
 <section id=recalc class=business><p class=back>Back-up slide · for questions</p><h2>Without six genera found mostly in the before-use run,<br>the <mark><i>Cutibacterium</i> change nearly disappears</mark></h2>
 <div class=bars><div class=grp><b>All genera</b><div class=bar><span>Week 0</span><i style="width:271px"></i>10.35%</div><div class="bar w4"><span>Week 4</span><i style="width:657px"></i>25.10%</div></div>
 <div class=grp><b>Without the six genera</b><div class=bar><span>Week 0</span><i style="width:636px"></i>24.30%</div><div class="bar w4"><span>Week 4</span><i style="width:663px"></i>25.33%</div></div></div>
-<small>Our recalculation from the same public data, outside the sample report · criterion chosen after seeing the results<br>We do not claim these genera are contamination · The paper’s values (different processing): 10.01% → 26.41%, Hwang et al. (2021)</small><span class="number">B</span></section></main>'''
+<small>Our recalculation from the public data · the ‘without’ values are not in the sample report · criterion chosen after seeing the results<br>We do not claim these genera are contamination · Paper’s values: 10.01% → 26.41% (Hwang et al. 2021) — why they differ from ours is not known</small><span class="number">B</span></section></main>'''
 
 i0, i1 = s.index('<main>'), s.index('</main>') + len('</main>')
 s = s[:i0] + MAIN + s[i1:]
