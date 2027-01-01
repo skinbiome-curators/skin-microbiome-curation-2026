@@ -1,0 +1,69 @@
+import sys,re
+sys.stdout.reconfigure(encoding='utf-8')
+out=sys.argv[1]
+# ⟨…⟩ = 줄일 때 빼는 문장
+S=[
+("01","Skin microbiome data check","표지. 청중을 보고 인사한 뒤 넘긴다. ☐ 인사말 · 팀 이름(덱 'Team 2' ↔ 원페이저 'Team SameLight')은 팀이 정한다.",
+ ["Hello, I'm Soomi Jang from Team 2."]),
+("02","A moisturiser sold in Singapore","제품 이름의 'Microbiome'을 가리킨다 → 한 번 넘겨 질문. 이 제품은 5장 연구 대상과 다르다(제품을 깎는 말 금지).",
+ ["This moisturiser is sold in Singapore. Its name says \"microbiome\".","[click] So how would you check whether your skin microbes really changed?"]),
+("03","How do the microbes on our skin change?","피부 → (넘김) 미생물 확대 → (넘김) 시퀀싱.",
+ ["Our skin is home to many microbes. [click] Research teams take skin samples before and after people use a product, and compare which microbes are there, and in what proportions.","[click] The technology that reads their DNA is called sequencing."]),
+("04","Same machine, different runs — results can differ","원본 → (넘김) 두 장이 약 3초간 나온다 · 다 나올 때까지 쉰다 → 색 차이를 짚고 (넘김) 런 설명.",
+ ["Here's one photo, printed twice on the same printer. [click] [pause] The second copy is a little paler — the ink changed.","[click] A sequencing machine reads many samples at once; each batch is called a run. If the before and after samples are read in different runs, you can't tell whether the skin changed, or the run did."]),
+("05","Data from 25 people, a different product","평균 비율(논문값) → (넘김) 런 번호 → (넘김) 질문 · 2초 쉼 → (넘김) 결론. 무처리 대조군도 없었다.",
+ ["Now, a real study of a different product. On average, one skin bacterium rose from about 10 to 26 percent in four weeks.","[click] In the raw data, all 25 people's before samples were read in run 242, and their four-week samples in run 243.","[click] Was it the product, or the run? [pause] [click] From this data alone, the two can't be separated. ⟨And methods papers say correction afterwards can't fix a complete overlap.⟩"]),
+("06","48 public studies","'공개 자료로 확인할 수 없음'과 '기록이 없음'을 가른다.",
+ ["We then checked 48 public skin-microbiome studies ourselves. In 23 of them, the public data alone didn't show which run each sample was read in. ⟨The institutions may have internal records.⟩"]),
+("07","Who decides the run assignment?","물음꼴. 앞 시험이 어떻게 배정됐는지는 모른다고 꼭 말한다. ☐ 대표 B 답(E100)을 발표 말에 쓸지 팀 확인.",
+ ["So who decides the run assignment? One company that runs skin trials told us it leaves that to its sequencing provider. ⟨One facility we read queues samples by the date they arrive.⟩ We don't know how the earlier trial was assigned."]),
+("08","So results can speak for the product, we start with the order form","헤드라인. 실선(연구팀 → 업체)과 점선(저희 → 연구팀)을 차례로 짚는다 → (넘김) 실물 셋. 모두 계획.",
+ ["So we'd start at the order form. We plan to give research teams two lines to add: each person's before and after samples in the same run, and a run record for every sample.","[click] After the analysis, our report would check that they were kept."]),
+("09","A hypothetical order","가상이다. 업체 답 · 더 드는 값은 확인 전.",
+ ["Say a team sends out the trial we just saw: 50 before-and-after samples from 25 people, due three weeks after the last one arrives. They add our two lines. How providers will answer, and whether it costs more, we haven't confirmed."]),
+("10","Before the study, review the run assignment","검은 점 = 사용 전 · 초록 점 = 사용 후. 실제 배정 → (넘김) 오른쪽 예시. 보관값은 공개 가격표(대학 바이오뱅크) 기준 — 업체 보관료는 못 찾음.",
+ ["Black dots are before use; green, after. In the real study, they went into different runs.","[click] In our example, 13 people go in the first run and 12 in the second, each person's pair together. ⟨A control group would still be needed for natural change over time.⟩","Methods papers recommend this: store samples and process them together. Freezer space is cheap — about a dollar per box per month on public rate sheets. What hasn't been tested is how several weeks of storage affects skin samples."]),
+("11","After the results, a check — a sample from a public trial","공개 시험 하나로 만든 견본(한국어 3쪽 보고서의 영어 요약). 실제 고객 실적으로 소개하지 않는다.",
+ ["After the analysis, we'd send a report like this — a sample built from one public trial. Because every participant's before and four-week samples were read in different runs, it says there's not enough basis to read the difference as a product effect. The public data had no planned assignment table, so we couldn't compare plan and reality."]),
+("12","Good services already exist — here's what we add","잘하는 것부터 인정. 경쟁사를 깎지 않는다. 16곳은 공개 페이지만 본 것. AI 줄은 화면에만.",
+ ["Good services already exist: design advice on request, and marketplaces that find you a provider. But of the 16 service pages we read, none said they spread samples evenly across runs by default. ⟨We'd add that condition, and check it after the results.⟩"]),
+("13","One study — how we would charge","지금 결정 (가). 값 숫자는 말하지 않는다 — 첫 연구에서 여쭙는 데까지.",
+ ["What we'd sell is the analysis report after the results. It's free for the first study; from the second, we plan to charge per study, because it does the analysis and states how far the results can be trusted.","The order-form lines are free, and sequencing fees go directly to the provider. No one has paid yet; in the first study, we'll ask what price would make sense."]),
+("14","Where we are, and what's next","세 단계 모두 앞으로의 계획. '아직'을 숨기지 않는다. 잣대 세 줄은 화면에만(🔸 표현 팀 확인 전).",
+ ["We have no partner providers or research teams yet. First, we'd ask at least two providers whether they accept this condition, and at what price. Then a free first study with one research team, measuring usefulness, price and our time per study. If it meets the yardstick we agree at the start, we'd charge from study two."]),
+("15","Did the skin microbes really change because of the cosmetic?","첫 질문 → (넘김) 요청 한 줄. 요청은 하나(연구팀 소개). 연락처 · QR 은 화면에 없다 — 끝나고 직접 만나자고 말한다.",
+ ["Did the skin microbes really change because of the cosmetic?","[click] We'd like to run a free first study with a research team asking that question. Please introduce us to teams in Singapore planning a skincare trial — and come and talk to us after the session. Thank you."]),
+]
+WPM=110
+def words(t):
+    t=re.sub(r'\[[a-z]+\]','',t)
+    return len(re.findall(r"[A-Za-z0-9][A-Za-z0-9'’\-]*",t))
+short=lambda t: re.sub(r'⟨.*?⟩','',t)
+fmt=lambda x: f"{int(x//60)}:{int(round(x%60)):02d}" if round(x%60)<60 else f"{int(x//60)+1}:00"
+tot=0; tots=0; rows=[]; body=[]
+for n,title,note,paras in S:
+    w=sum(words(p) for p in paras); ws=sum(words(short(p)) for p in paras)
+    t0=tot/WPM*60; tot+=w; tots+=ws; t1=tot/WPM*60
+    rows.append((n,w,ws))
+    body.append(f"## {n}　{fmt(t0)}–{fmt(t1)}　{title}\n\n> {note}\n\n"+"\n\n".join(paras)+"\n")
+m=lambda wc,wpm: (lambda x:f"{int(x//60)}분 {int(round(x%60))}초")(wc/wpm*60)
+head=f"""# 52 Singapore IR pitch — English script
+
+작성 2027-01-02 · 대상: 발표자(장수미) · 2조 팀원 · 덱 = `52 싱가포르 IR 전체 발표 (영어).html` · 바탕 = 섞은 안 v2(`../섞은장구성안_v2_270102.md` 3절 — 한국어 뜻은 거기에 있다)
+
+- **상태:** 🔸 작업 기준 최종안(01/02 수미) · 팀 합의 전. 51번(박세준)은 고치지 않았다.
+- **길이(우리 셈 · [가정] 말 속도):**
+  - 전체판 {tot}단어 — 분당 110단어면 {m(tot,110)} · 분당 130단어면 {m(tot,130)}.
+  - 줄임판({'⟨ ⟩'} 문장을 뺌) {tots}단어 — 분당 110단어면 {m(tots,110)}.
+  - 12/18 대본 기준: 「10/10 처럼 23 % 길어져도」 7분 안에 들게 626단어 이하를 목표로 했다. 전체판이 23 % 길어지면 약 {m(tot*1.23,110)}, 줄임판은 약 {m(tots*1.23,110)}. → **첫 리허설을 타이머로 재서 6분 30초를 넘으면 줄임판으로.** 더 줄일지는 팀이 정한다.
+  - 넘김 효과 · 쉼(04 인쇄 3초 · 05 2초 등)은 셈에 없다.
+- **읽는 법:** `[click]` = 한 번 넘김 · `[pause]` = 쉼 · `⟨ ⟩` = 줄일 때 빼는 문장 · `>` 줄은 읽지 않는 메모.
+- **뒤 장 A · B** 는 질의응답 때만 연다 — 키보드 End = B, 그다음 ← 한 번 = A. 답은 `52 질의응답 카드 (영어).md`.
+- **v2 와 다른 곳(01/02):** 04 제목(「results can differ」) · 08 제목(「So results can speak for the product」) · 12 제목(「here's what we add」 — v2 6절이 '팀이 고를 때 맞춘다'로 남긴 칸) · 01 팀 표기에서 학교를 뺌('Team 2' — 12/19 '학교 표기 = 동의대학교'를 바꿈 · 수미 · 팀 합의 전) · 11 견본은 한국어 보고서 1쪽을 영어로 옮겨 화면에 직접 넣음 · 15 연락처 · QR 없음(팀 이메일 없음).
+- **보강(01/02):** 05 방법 논문 한 줄(ConQuR 2022 · E196) · 10 보관값 · 보관 영향(E216–E220 · `../../../references/1_데이터품질_측정/시료보관_비용_원문확인_20270102.md`) · 12 AI 한 줄(화면 · E07) · 13 '파는 것 = 결과 뒤 분석 보고서' · 14 잣대 세 줄(화면 · 흐름 v3 9장 🔸).
+
+"""
+tail=("\n---\n\n장별 단어 수(전체 / 줄임): "+" · ".join(f"{n} {w}/{ws}" for n,w,ws in rows)+f" · 합계 {tot}/{tots}\n\n"
+ "출처: 2장 제품 = 51번 대본 끝 링크(판매 원문은 장부에 없음 · 확인 전) · 5장 = Hwang 외(2021) · ENA PRJEB44885(E93 · E94 · E201) · ConQuR 2022(E196) · 6장 = E104 · 7장 = E100 · E207 · 10장 = Leek 2010 · Kim 2017(E192 · E193) · E216–E220 · 11장 = `../보고서/01 런 배정 및 품질 검토.pdf` 1쪽 · 12장 = E211 · E215 · E07 · 13장 = 12/19 가격안(현재상황 3절) · 뒤 장 B = E201.\n")
+open(out,'w',encoding='utf-8').write(head+"\n".join(body)+tail)
+print(tot,tots,rows)
